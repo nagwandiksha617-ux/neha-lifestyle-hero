@@ -7,6 +7,9 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { CollectionBreadcrumb } from "@/components/CollectionBreadcrumb";
 import { EnquiryButton } from "@/components/EnquiryButton";
 import { productPrice } from "@/lib/product-price";
+import { useState } from "react";
+import { ProductColourOptions } from "@/components/ProductColourOptions";
+import { productVariantPhotos } from "@/lib/product-variants";
 
 export const Route = createFileRoute("/product/$id")({
   loader: ({ params }) => {
@@ -37,12 +40,17 @@ export const Route = createFileRoute("/product/$id")({
 
 function ProductPage() {
   const { product: p } = Route.useLoaderData();
+  return <ProductDetails key={p.id} product={p} />;
+}
+
+function ProductDetails({ product: p }: { product: (typeof products)[number] }) {
+  const [variantId, setVariantId] = useState<string | null>(null);
   const title = p.colour ? `${p.name} — ${p.colour}` : p.name;
   return (
     <main className="bg-background">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-16">
         <div className="rounded-sm bg-card ring-1 ring-gold/20">
-          <ProductGallery title={title} photos={productPhotos(p)} />
+          <ProductGallery key={variantId ?? "all"} title={title} photos={productVariantPhotos(p, variantId)} />
         </div>
         <div className="text-center lg:text-left">
           <CollectionBreadcrumb current={p.name} />
@@ -51,6 +59,7 @@ function ProductPage() {
           {p.colour && <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-foreground/70">{p.colour}</p>}
           <p className="mt-4 text-lg font-medium text-wine">{productPrice(p)}</p>
           {p.description && <p className="mt-5 text-sm leading-relaxed text-foreground/75">{p.description}</p>}
+          {p.colourVariants && <ProductColourOptions variants={p.colourVariants} selectedId={variantId} onSelect={setVariantId} />}
           <EnquiryButton />
         </div>
       </div>

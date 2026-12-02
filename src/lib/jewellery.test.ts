@@ -111,7 +111,7 @@ test("wedding-occasion-jewellery lists exactly 7 approved products without dupli
   expect(new Set(listed.map((product) => product.id)).size).toBe(7);
 });
 
-test("earrings lists exactly 7 approved products without duplicates", () => {
+test("earrings lists exactly 10 approved products without duplicates", () => {
   const listed = productsForCategoryPage("earrings");
   expect(listed.map((product) => product.name)).toEqual([
   "Blue Stone Oxidised Silver Brass Jhumka Earrings",
@@ -120,9 +120,12 @@ test("earrings lists exactly 7 approved products without duplicates", () => {
   "Emerald Green Oxidised Silver Brass Long Jhumka Earrings",
   "Emerald Green Stone Gold Pearl Jhumka Earrings",
   "Traditional Green Red Stone Gold Pearl Long Earrings",
-  "Peacock Design Pink Green Gold Jhumka Earrings"
+  "Peacock Design Pink Green Gold Jhumka Earrings",
+  "Brass Floral Hoop Jhumka Earrings",
+  "Brass Lotus Floral Drop Earrings",
+  "Brass Round Motif Chain Jhumka Earrings"
 ]);
-  expect(new Set(listed.map((product) => product.id)).size).toBe(7);
+  expect(new Set(listed.map((product) => product.id)).size).toBe(10);
 });
 
 for (const [name, prefix, displayExt, modelExt = "png"] of sets) {

@@ -8,6 +8,7 @@ const modelPhoto = /\b(model|worn|wearing|wrist|held|holding|hand|lifestyle|carr
 export function productPhotos(product: Product): ProductPhoto[] {
   const list = [...(product.gallery ?? [])];
   if (product.image && !list.some((p) => p.src === product.image)) list.push({ src: product.image, alt: product.name });
+  if (product.photoOrder === "product-first") return list;
   return [...list.filter((p) => modelPhoto.test(p.alt)), ...list.filter((p) => !modelPhoto.test(p.alt))];
 }
 

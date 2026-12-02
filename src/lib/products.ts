@@ -145,6 +145,15 @@ import greenRedLongPearlModel from "@/assets/earrings/green-red-long-pearl-earri
 import peacockPinkGreenJhumkaDisplay from "@/assets/earrings/peacock-pink-green-jhumka-display.jpg.asset.json";
 import peacockPinkGreenJhumkaModel from "@/assets/earrings/peacock-pink-green-jhumka-model.png.asset.json";
 
+import floralHoopBlackDisplay from "@/assets/brass-earrings/floral-hoop-black-display.webp.asset.json";
+import floralHoopBlackModel from "@/assets/brass-earrings/floral-hoop-black-model.webp.asset.json";
+import floralHoopRedDisplay from "@/assets/brass-earrings/floral-hoop-red-display.webp.asset.json";
+import floralHoopTurquoiseDisplay from "@/assets/brass-earrings/floral-hoop-turquoise-blue-display.webp.asset.json";
+import lotusFloralDisplay from "@/assets/brass-earrings/lotus-floral-display.webp.asset.json";
+import lotusFloralModel from "@/assets/brass-earrings/lotus-floral-model.webp.asset.json";
+import roundChainDisplay from "@/assets/brass-earrings/round-chain-green-display.webp.asset.json";
+import roundChainModel from "@/assets/brass-earrings/round-chain-green-model.webp.asset.json";
+
 // Branding-only edits of the corresponding originals; gallery order and patterns stay intact.
 const bcc1 = bcc1Asset.url;
 const bcc2 = bcc2Asset.url;
@@ -161,6 +170,8 @@ const sbc2 = sbc2Asset.url;
 
 export type ProductPhoto = { src: string; alt: string };
 
+export type ProductColourVariant = { id: string; label: string; photoIndexes: number[] };
+
 export type Product = {
   id: string;
   name: string;
@@ -173,6 +184,9 @@ export type Product = {
   newArrivalRank?: number; // display order within New Arrivals (defaults to catalogue position)
   colour?: string; // shown under the name when two listings share a name
   description?: string;
+  material?: string; // owner-confirmed material only
+  colourVariants?: ProductColourVariant[];
+  photoOrder?: "product-first"; // explicit owner-approved display exception
   gallery?: ProductPhoto[]; // first photo is the main image
   showLastOnCategoryPage?: boolean; // keeps existing category rows in place
 };
@@ -867,6 +881,54 @@ export const products: Product[] = [
       { src: peacockPinkGreenJhumkaDisplay.url, alt: "Peacock Design Pink Green Gold Jhumka Earrings — product display on white background" },
       { src: peacockPinkGreenJhumkaModel.url, alt: "Model wearing the Peacock Design Pink Green Gold Jhumka Earrings" },
     ],
+  },
+  {
+    id: "brass-floral-hoop-jhumka-earrings",
+    name: "Brass Floral Hoop Jhumka Earrings",
+    category: "Earrings",
+    categorySlug: "earrings",
+    material: "Brass",
+    photoOrder: "product-first",
+    image: floralHoopBlackDisplay.url,
+    gallery: [
+      { src: floralHoopBlackDisplay.url, alt: "Brass Floral Hoop Jhumka Earrings — Black product-only photo" },
+      { src: floralHoopBlackModel.url, alt: "Model wearing Brass Floral Hoop Jhumka Earrings in Black" },
+      { src: floralHoopRedDisplay.url, alt: "Brass Floral Hoop Jhumka Earrings — Red product-only photo" },
+      { src: floralHoopTurquoiseDisplay.url, alt: "Brass Floral Hoop Jhumka Earrings — Turquoise Blue product-only photo" },
+    ],
+    colourVariants: [
+      { id: "black", label: "Black", photoIndexes: [0, 1] },
+      { id: "red", label: "Red", photoIndexes: [2] },
+      { id: "turquoise-blue", label: "Turquoise Blue", photoIndexes: [3] },
+    ],
+  },
+  {
+    id: "brass-lotus-floral-drop-earrings",
+    name: "Brass Lotus Floral Drop Earrings",
+    category: "Earrings",
+    categorySlug: "earrings",
+    material: "Brass",
+    photoOrder: "product-first",
+    image: lotusFloralDisplay.url,
+    gallery: [
+      { src: lotusFloralDisplay.url, alt: "Brass Lotus Floral Drop Earrings — Yellow & Red product-only photo" },
+      { src: lotusFloralModel.url, alt: "Model wearing Brass Lotus Floral Drop Earrings in Yellow & Red" },
+    ],
+    colourVariants: [{ id: "yellow-red", label: "Yellow & Red", photoIndexes: [0, 1] }],
+  },
+  {
+    id: "brass-round-motif-chain-jhumka-earrings",
+    name: "Brass Round Motif Chain Jhumka Earrings",
+    category: "Earrings",
+    categorySlug: "earrings",
+    material: "Brass",
+    photoOrder: "product-first",
+    image: roundChainDisplay.url,
+    gallery: [
+      { src: roundChainDisplay.url, alt: "Brass Round Motif Chain Jhumka Earrings — Green & Multicolour product-only photo" },
+      { src: roundChainModel.url, alt: "Model wearing Brass Round Motif Chain Jhumka Earrings in Green & Multicolour" },
+    ],
+    colourVariants: [{ id: "green-multicolour", label: "Green & Multicolour", photoIndexes: [0, 1] }],
   },
 ];
 

@@ -37,7 +37,7 @@ describe("Jewellery CategoryPage data", () => {
 
   test("passes every original photo, model-first, and existing product detail URLs", () => {
     const cards = jewelleryCategorySections().flatMap((section) => section.products);
-    expect(cards.length).toBe(36);
+    expect(cards.length).toBe(39);
     for (const card of cards) {
       const product = products.find((item) => item.id === card.id);
       if (!product) throw new Error(`Missing original product ${card.id}`);

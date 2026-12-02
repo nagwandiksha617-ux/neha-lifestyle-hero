@@ -11,10 +11,11 @@ const earrings: Array<[string, string, number | undefined]> = [
   ["Peacock Design Pink Green Gold Jhumka Earrings", "peacock-pink-green-jhumka", undefined],
 ];
 
-test("Earrings lists exactly the seven requested listings in requested order", () => {
+test("Earrings retains the original seven listings and appends only three approved designs", () => {
   const listed = productsForCategoryPage("earrings");
-  expect(listed.map((p) => p.name)).toEqual(earrings.map(([name]) => name));
-  expect(new Set(listed.map((p) => p.id)).size).toBe(7);
+  expect(listed.slice(0, 7).map((p) => p.name)).toEqual(earrings.map(([name]) => name));
+  expect(listed.slice(7).map((p) => p.name)).toEqual(["Brass Floral Hoop Jhumka Earrings", "Brass Lotus Floral Drop Earrings", "Brass Round Motif Chain Jhumka Earrings"]);
+  expect(new Set(listed.map((p) => p.id)).size).toBe(10);
 });
 
 for (const [name, prefix, price] of earrings) {

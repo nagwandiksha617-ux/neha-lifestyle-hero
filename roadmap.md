@@ -1,5 +1,7 @@
 # Static shared-hosting migration (FTP, no Node at runtime)
 
+- [x] Added the three approved Brass Earrings listings with reviewed colour variants and product-first galleries; image H unused, prices unset, all 58 existing products unchanged; 130 tests and desktop/mobile colour/gallery checks passed.
+
 - [x] Remove only the two unowned jhumka listings; update the category review to 36 products; all other product data and proposed assignments preserved.
 - [x] Apply the 14 approved jewellery category moves; 36 products retained across Earrings (7), Necklace Sets (15), Oxidised (7), Wedding & Occasion (7), using existing category pages and unchanged galleries.
 
