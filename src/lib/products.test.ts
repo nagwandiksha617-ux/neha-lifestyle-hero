@@ -30,7 +30,13 @@ describe("Confirmed Tote and Handbag prices", () => {
   }
 
   test("unrelated products retain unconfirmed prices", () => {
-    const names = new Set<string>(confirmed.map(([name]) => name));
+    const names = new Set<string>([
+      ...confirmed.map(([name]) => name),
+      "Blue Stone Oxidised Silver Brass Jhumka Earrings",
+      "Antique Silver Gold-Tone Chain Brass Jhumka Earrings",
+      "Ruby Red Oxidised Silver Brass Long Jhumka Earrings",
+      "Emerald Green Oxidised Silver Brass Long Jhumka Earrings",
+    ]);
     expect(products.filter((p) => !names.has(p.name)).every((p) => p.price === undefined)).toBe(true);
   });
 

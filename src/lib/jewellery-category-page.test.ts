@@ -3,6 +3,13 @@ import { jewelleryCategorySections } from "./jewellery-category-page";
 import { products } from "./products";
 import { productPhotos } from "./product-card-photos";
 
+const confirmedEarringPrices: Record<string, string> = {
+  "blue-stone-oxidised-silver-jhumka-earrings": "₹480",
+  "antique-silver-gold-tone-chain-jhumka-earrings": "₹780",
+  "ruby-red-oxidised-silver-long-jhumka-earrings": "₹650",
+  "emerald-green-oxidised-silver-long-jhumka-earrings": "₹650",
+};
+
 describe("Jewellery CategoryPage data", () => {
   test("keeps all five sections in the requested order, without Bracelets", () => {
     const sections = jewelleryCategorySections();
@@ -39,7 +46,7 @@ describe("Jewellery CategoryPage data", () => {
       expect(card.images).toEqual(productPhotos(product).map((photo) => photo.src));
       expect(card.image).toBe(card.images[0] ?? null);
       expect(card.image2).toBe(card.images[1] ?? null);
-      expect(card.price).toBe("Price to be updated");
+      expect(card.price).toBe(confirmedEarringPrices[card.id] ?? "Price to be updated");
     }
   });
 

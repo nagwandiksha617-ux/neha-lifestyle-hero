@@ -1,6 +1,7 @@
 import type { CatProduct, CatSection } from "@/components/CategoryPage";
 import { products, type Product } from "./products";
 import { productPhotos } from "./product-card-photos";
+import { productPrice } from "./product-price";
 
 export type JewelleryCardProduct = CatProduct & { images: string[] };
 export type JewellerySection = Omit<CatSection, "products"> & { products: JewelleryCardProduct[] };
@@ -21,7 +22,7 @@ export function jewelleryCategorySections(catalogue: Product[] = products): Jewe
       return {
         id: product.id,
         name: product.name,
-        price: "Price to be updated",
+        price: productPrice(product),
         href: `/product/${encodeURIComponent(product.id)}`,
         images,
         image: images[0] ?? null,
