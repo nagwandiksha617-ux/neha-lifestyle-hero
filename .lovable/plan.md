@@ -7,7 +7,7 @@ The nine uploaded photos show **four design groups**, not nine separate products
 - **Three genuinely new designs**, suitable for three new Earrings listings.
 - **One turquoise colour of a design already listed** as Blue Stone Oxidised Silver Brass Jhumka Earrings. This needs your decision before proceeding: a separate listing would duplicate the design, but adding a variant would change an existing product, which you have prohibited.
 
-No website, catalogue, gallery, price, image or category changes have been applied.
+Owner approved only the three new listings and explicitly excluded H. The three listings are now implemented with eight original photos; H was not uploaded or referenced.
 
 ## Photo reference key
 
@@ -101,6 +101,6 @@ Comparison with the existing product-only image for **Blue Stone Oxidised Silver
 - Include new product URLs in the existing sitemap/prerender setup and use existing product-page metadata conventions.
 - Add focused tests for listing count, colour/photo mappings, first-photo order, pending prices and existing-product preservation; verify colour selection and galleries on desktop and mobile.
 
-## Approval scope
+## Approved scope and completion
 
-Approve the three proposed new listings, their names, colours and gallery order above. H remains on hold unless you separately authorize changing the existing Blue Stone listing. No product changes will be applied before approval.
+The owner approved the three new listings exactly as reviewed and instructed that H remain completely unused. Added only those three listings, with no assigned prices; all 58 existing products compare identically to the pre-change catalogue. All 130 tests pass; desktop/mobile checks confirm colour selection, product-first full galleries, matched model photos and ten Earrings listings.
