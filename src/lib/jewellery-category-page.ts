@@ -2,6 +2,7 @@ import type { CatProduct, CatSection } from "@/components/CategoryPage";
 import { products, type Product } from "./products";
 import { productPhotos } from "./product-card-photos";
 import { productPrice } from "./product-price";
+import { orderEarringsForDisplay } from "./earrings-display-order";
 
 export type JewelleryCardProduct = CatProduct & { images: string[] };
 export type JewellerySection = Omit<CatSection, "products"> & { products: JewelleryCardProduct[] };
@@ -14,10 +15,14 @@ const groups = [
 ];
 
 export function jewelleryCategorySections(catalogue: Product[] = products): JewellerySection[] {
+  const sectionProducts = (slug: string) => {
+    const items = catalogue.filter((product) => product.categorySlug === slug);
+    return slug === "earrings" ? orderEarringsForDisplay(items) : items;
+  };
   return groups.map(({ slug, ...group }) => ({
     ...group,
     viewAllHref: `/category/${slug}`,
-    products: catalogue.filter((product) => product.categorySlug === slug).map((product) => {
+    products: sectionProducts(slug).map((product) => {
       const images = productPhotos(product).map((photo) => photo.src);
       return {
         id: product.id,

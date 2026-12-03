@@ -28,6 +28,7 @@
 - Apply uploaded Jewellery sub-category artwork only within its route wrapper, independently of catalogue photos, because the CategoryPage template must stay unchanged.
 - Product photo order for cards and product pages comes from productPhotos() with model-first default and an explicit per-product product-first exception, so approved additions cannot reorder existing galleries.
 - Optional colour variants reference their own catalogue gallery indexes; selection filters through productVariantPhotos(), so model photos cannot be borrowed between colours or products.
+- Keep Earrings display ordering in a presentation-only helper shared by the Jewellery adapter and Earrings route, because grouping must not mutate catalogue data or other collections.
 - Contact form leads append to the "NEHA Lifestyle Website Leads" Google Sheet via a server function (src/lib/contact-leads.*) through the Sheets connector, because credentials must stay server-side.
 - Build canonical, og:url and Twitter tags through pageSeo() in src/lib/seo.ts with SITE_URL as the single domain constant, because every page must self-reference one production domain.
 - Product sitemap/prerender ids come from a regex over src/lib/products.ts matching both multi-line and inline `{ id: ... }` entries; seo-structured.test.ts guards that every product is in public/sitemap.xml.

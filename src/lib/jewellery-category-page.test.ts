@@ -36,7 +36,9 @@ describe("Jewellery CategoryPage data", () => {
     const sections = jewelleryCategorySections();
     const slugs = ["earrings", "jewellery-sets", "ethnic-jewellery", "wedding-occasion-jewellery"];
     sections.forEach((section, index) => {
-      expect(section.products.map((product) => product.id)).toEqual(products.filter((product) => product.categorySlug === slugs[index]).map((product) => product.id));
+      const sourceIds = products.filter((product) => product.categorySlug === slugs[index]).map((product) => product.id);
+      const cardIds = section.products.map((product) => product.id);
+      expect(section.id === "earrings" ? [...cardIds].sort() : cardIds).toEqual(section.id === "earrings" ? [...sourceIds].sort() : sourceIds);
       expect(section.viewAllHref).toBe(`/category/${slugs[index]}`);
     });
   });

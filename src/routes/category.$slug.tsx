@@ -6,6 +6,7 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { CategoryCollection } from "@/components/CategoryCollection";
 import { collectionPages } from "@/lib/category-collections";
 import { CollectionBreadcrumb } from "@/components/CollectionBreadcrumb";
+import { orderEarringsForDisplay } from "@/lib/earrings-display-order";
 
 export const Route = createFileRoute("/category/$slug")({
   loader: ({ params }) => {
@@ -37,7 +38,8 @@ function CategoryPage() {
   const { category } = Route.useLoaderData();
   // Main collections share one reusable layout.
   if (collectionPages[category.slug]) return <CategoryCollection slug={category.slug} />;
-  const listed = productsForCategoryPage(category.slug);
+  const categoryProducts = productsForCategoryPage(category.slug);
+  const listed = category.slug === "earrings" ? orderEarringsForDisplay(categoryProducts) : categoryProducts;
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-6 py-20 text-center">
       <div className="max-w-xl">
