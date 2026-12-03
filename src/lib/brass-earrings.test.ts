@@ -5,13 +5,13 @@ import { productVariantPhotos } from "./product-variants";
 import { productPrice } from "./product-price";
 
 const approved = [
-  { id: "brass-floral-hoop-jhumka-earrings", name: "Brass Floral Hoop Jhumka Earrings", files: ["floral-hoop-black-display.webp", "floral-hoop-black-model.webp", "floral-hoop-red-display.webp", "floral-hoop-turquoise-blue-display.webp"], colours: ["Black", "Red", "Turquoise Blue"] },
-  { id: "brass-lotus-floral-drop-earrings", name: "Brass Lotus Floral Drop Earrings", files: ["lotus-floral-display.webp", "lotus-floral-model.webp"], colours: ["Yellow & Red"] },
-  { id: "brass-round-motif-chain-jhumka-earrings", name: "Brass Round Motif Chain Jhumka Earrings", files: ["round-chain-green-display.webp", "round-chain-green-model.webp"], colours: ["Green & Multicolour"] },
+  { id: "brass-floral-hoop-jhumka-earrings", name: "Brass Floral Hoop Jhumka Earrings", files: ["floral-hoop-black-display.webp", "floral-hoop-black-model.webp", "floral-hoop-red-display.webp", "floral-hoop-turquoise-blue-display.webp"], colours: ["Black", "Red", "Turquoise Blue"], price: 550, display: "₹550" },
+  { id: "brass-lotus-floral-drop-earrings", name: "Brass Lotus Floral Drop Earrings", files: ["lotus-floral-display.webp", "lotus-floral-model.webp"], colours: ["Yellow & Red"], price: 349, display: "₹349" },
+  { id: "brass-round-motif-chain-jhumka-earrings", name: "Brass Round Motif Chain Jhumka Earrings", files: ["round-chain-green-display.webp", "round-chain-green-model.webp"], colours: ["Green & Multicolour"], price: 985, display: "₹985" },
 ];
 
 for (const entry of approved) {
-  test(`${entry.name} is one Brass Earrings listing with no assigned price`, () => {
+  test(`${entry.name} is one Brass Earrings listing with its owner-confirmed price`, () => {
     const matches = products.filter((product) => product.id === entry.id);
     expect(matches).toHaveLength(1);
     const product = matches[0];
@@ -19,8 +19,8 @@ for (const entry of approved) {
     expect(product.name).toBe(entry.name);
     expect(product.categorySlug).toBe("earrings");
     expect(product.material).toBe("Brass");
-    expect(product).not.toHaveProperty("price");
-    expect(productPrice(product)).toBe("Price to be updated");
+    expect(product.price).toBe(entry.price);
+    expect(productPrice(product)).toBe(entry.display);
     expect(product.description).toBeUndefined();
     expect(product.newArrival).toBeUndefined();
     expect(product.colourVariants?.map((variant) => variant.label)).toEqual(entry.colours);

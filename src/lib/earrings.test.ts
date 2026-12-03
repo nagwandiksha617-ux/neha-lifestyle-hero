@@ -6,9 +6,9 @@ const earrings: Array<[string, string, number | undefined]> = [
   ["Antique Silver Gold-Tone Chain Brass Jhumka Earrings", "gold-chain-jhumka", 780],
   ["Ruby Red Oxidised Silver Brass Long Jhumka Earrings", "ruby-red-jhumka", 650],
   ["Emerald Green Oxidised Silver Brass Long Jhumka Earrings", "emerald-green-jhumka", 650],
-  ["Emerald Green Stone Gold Pearl Jhumka Earrings", "emerald-green-pearl-jhumka", undefined],
-  ["Traditional Green Red Stone Gold Pearl Long Earrings", "green-red-long-pearl-earrings", undefined],
-  ["Peacock Design Pink Green Gold Jhumka Earrings", "peacock-pink-green-jhumka", undefined],
+  ["Emerald Green Stone Gold Pearl Jhumka Earrings", "emerald-green-pearl-jhumka", 770],
+  ["Traditional Green Red Stone Gold Pearl Long Earrings", "green-red-long-pearl-earrings", 980],
+  ["Peacock Design Pink Green Gold Jhumka Earrings", "peacock-pink-green-jhumka", 980],
 ];
 
 test("Earrings retains the original seven listings and appends only three approved designs", () => {

@@ -8,6 +8,12 @@ const confirmedEarringPrices: Record<string, string> = {
   "antique-silver-gold-tone-chain-jhumka-earrings": "₹780",
   "ruby-red-oxidised-silver-long-jhumka-earrings": "₹650",
   "emerald-green-oxidised-silver-long-jhumka-earrings": "₹650",
+  "emerald-green-stone-gold-pearl-jhumka-earrings": "₹770",
+  "traditional-green-red-stone-gold-pearl-long-earrings": "₹980",
+  "peacock-design-pink-green-gold-jhumka-earrings": "₹980",
+  "brass-floral-hoop-jhumka-earrings": "₹550",
+  "brass-lotus-floral-drop-earrings": "₹349",
+  "brass-round-motif-chain-jhumka-earrings": "₹985",
 };
 
 describe("Jewellery CategoryPage data", () => {

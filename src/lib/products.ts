@@ -854,6 +854,7 @@ export const products: Product[] = [
     name: "Emerald Green Stone Gold Pearl Jhumka Earrings",
     category: "Earrings",
     categorySlug: "earrings",
+    price: 770,
     image: emeraldGreenPearlJhumkaDisplay.url,
     gallery: [
       { src: emeraldGreenPearlJhumkaDisplay.url, alt: "Emerald Green Stone Gold Pearl Jhumka Earrings — product display on white background" },
@@ -865,6 +866,7 @@ export const products: Product[] = [
     name: "Traditional Green Red Stone Gold Pearl Long Earrings",
     category: "Earrings",
     categorySlug: "earrings",
+    price: 980,
     image: greenRedLongPearlDisplay.url,
     gallery: [
       { src: greenRedLongPearlDisplay.url, alt: "Traditional Green Red Stone Gold Pearl Long Earrings — product display on white background" },
@@ -876,6 +878,7 @@ export const products: Product[] = [
     name: "Peacock Design Pink Green Gold Jhumka Earrings",
     category: "Earrings",
     categorySlug: "earrings",
+    price: 980,
     image: peacockPinkGreenJhumkaDisplay.url,
     gallery: [
       { src: peacockPinkGreenJhumkaDisplay.url, alt: "Peacock Design Pink Green Gold Jhumka Earrings — product display on white background" },
@@ -887,6 +890,7 @@ export const products: Product[] = [
     name: "Brass Floral Hoop Jhumka Earrings",
     category: "Earrings",
     categorySlug: "earrings",
+    price: 550,
     material: "Brass",
     photoOrder: "product-first",
     image: floralHoopBlackDisplay.url,
@@ -907,6 +911,7 @@ export const products: Product[] = [
     name: "Brass Lotus Floral Drop Earrings",
     category: "Earrings",
     categorySlug: "earrings",
+    price: 349,
     material: "Brass",
     photoOrder: "product-first",
     image: lotusFloralDisplay.url,
@@ -921,6 +926,7 @@ export const products: Product[] = [
     name: "Brass Round Motif Chain Jhumka Earrings",
     category: "Earrings",
     categorySlug: "earrings",
+    price: 985,
     material: "Brass",
     photoOrder: "product-first",
     image: roundChainDisplay.url,

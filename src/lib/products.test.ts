@@ -36,6 +36,12 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Antique Silver Gold-Tone Chain Brass Jhumka Earrings",
       "Ruby Red Oxidised Silver Brass Long Jhumka Earrings",
       "Emerald Green Oxidised Silver Brass Long Jhumka Earrings",
+      "Emerald Green Stone Gold Pearl Jhumka Earrings",
+      "Traditional Green Red Stone Gold Pearl Long Earrings",
+      "Peacock Design Pink Green Gold Jhumka Earrings",
+      "Brass Floral Hoop Jhumka Earrings",
+      "Brass Lotus Floral Drop Earrings",
+      "Brass Round Motif Chain Jhumka Earrings",
     ]);
     expect(products.filter((p) => !names.has(p.name)).every((p) => p.price === undefined)).toBe(true);
   });
