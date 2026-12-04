@@ -153,6 +153,7 @@ import lotusFloralDisplay from "@/assets/brass-earrings/lotus-floral-display.web
 import lotusFloralModel from "@/assets/brass-earrings/lotus-floral-model.webp.asset.json";
 import roundChainDisplay from "@/assets/brass-earrings/round-chain-green-display.webp.asset.json";
 import roundChainModel from "@/assets/brass-earrings/round-chain-green-model.webp.asset.json";
+import goldRoundHandleModel from "@/assets/gold-round-handle-clutch/grc-1-model.png.asset.json";
 
 // Branding-only edits of the corresponding originals; gallery order and patterns stay intact.
 const bcc1 = bcc1Asset.url;
@@ -933,6 +934,17 @@ export const products: Product[] = [
       { src: roundChainModel.url, alt: "Model wearing Brass Round Motif Chain Jhumka Earrings in Green & Multicolour" },
     ],
     colourVariants: [{ id: "green-multicolour", label: "Green & Multicolour", photoIndexes: [0, 1] }],
+  },
+  {
+    id: "gold-embellished-round-handle-clutch",
+    bagCategorySlug: "clutch-bags",
+    name: "Gold Embellished Round Handle Clutch",
+    category: "Party & Clutch Bags",
+    categorySlug: "party-clutch-bags",
+    image: goldRoundHandleModel.url,
+    gallery: [
+      { src: goldRoundHandleModel.url, alt: "Gold Embellished Round Handle Clutch held by a model in a cream outfit" },
+    ],
   },
 ];
 

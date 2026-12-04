@@ -65,6 +65,7 @@ describe("Party & Clutch Bags listing", () => {
       ["Golden Traditional Designer Potli Bag", undefined],
       ["Golden Crescent Handbag", undefined],
       ["Maroon Potli Bag", undefined],
+      ["Gold Embellished Round Handle Clutch", undefined],
       ["Red & Green Velvet Potli Bag", undefined],
     ]);
   });
@@ -182,7 +183,27 @@ describe("Bags menu categories", () => {
       ["Silver Shell Embellished Clutch", undefined],
       ["Elegant Waist Clutch", "Silver"],
       ["Elegant Waist Clutch", "Gold"],
+      ["Gold Embellished Round Handle Clutch", undefined],
     ]);
+  });
+
+  test("Gold Embellished Round Handle Clutch is a separate listing with its own photo and details pending", () => {
+    const matches = products.filter((p) => p.name === "Gold Embellished Round Handle Clutch");
+    expect(matches).toHaveLength(1);
+    const clutch = matches[0];
+    if (!clutch) throw new Error("Missing product: Gold Embellished Round Handle Clutch");
+    expect(clutch.id).toBe("gold-embellished-round-handle-clutch");
+    expect(clutch.bagCategorySlug).toBe("clutch-bags");
+    expect(clutch.categorySlug).toBe("party-clutch-bags");
+    const photo = clutch.gallery?.[0];
+    if (!photo) throw new Error("Gold Embellished Round Handle Clutch has no photo");
+    expect(clutch.gallery?.map((g) => g.src.split("/").pop())).toEqual(["grc-1-model.png"]);
+    expect(clutch.image).toBe(photo.src);
+    expect(clutch.price).toBeUndefined();
+    expect(clutch.material).toBeUndefined();
+    expect(clutch.description).toBeUndefined();
+    expect(productPrice(clutch)).toBe("Price to be updated");
+    expect(clutch.newArrival).toBeUndefined();
   });
 
   test("Potli Bags lists only the potli products", () => {
