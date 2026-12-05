@@ -19,10 +19,6 @@ import potli3 from "@/assets/silver-potli/silver-potli-3-handle.jpg";
 import goldPotli1 from "@/assets/golden-potli/golden-potli-1-hand.png";
 import goldPotli2 from "@/assets/golden-potli/golden-potli-2-standalone.png";
 import goldPotli3 from "@/assets/golden-potli/golden-potli-3-jewellery.png";
-import crescent1 from "@/assets/golden-crescent/crescent-1-cream.png";
-import crescent2 from "@/assets/golden-crescent/crescent-2-stones.jpg";
-import crescent3 from "@/assets/golden-crescent/crescent-3-side.jpg";
-import crescent4 from "@/assets/golden-crescent/crescent-4-top.jpg";
 import vp1 from "@/assets/velvet-potli/velvet-potli-1-model.png";
 import vp2 from "@/assets/velvet-potli/velvet-potli-2-green.png";
 import vp3 from "@/assets/velvet-potli/velvet-potli-3-green-maroon.jpg";
@@ -304,19 +300,6 @@ export const products: Product[] = [
       { src: goldPotli1, alt: "Golden Traditional Designer Potli Bag held in hand" },
       { src: goldPotli2, alt: "Golden Traditional Designer Potli Bag — standalone view" },
       { src: goldPotli3, alt: "Golden Traditional Designer Potli Bag shown with jewellery" },
-    ],
-  },
-  {
-    id: "golden-crescent-handbag",
-    name: "Golden Crescent Handbag",
-    category: "Party & Clutch Bags",
-    categorySlug: "party-clutch-bags",
-    image: crescent1,
-    gallery: [
-      { src: crescent1, alt: "Golden Crescent Handbag held by a model in a cream outfit" },
-      { src: crescent2, alt: "Golden Crescent Handbag — stone-studded front view" },
-      { src: crescent3, alt: "Golden Crescent Handbag — side view" },
-      { src: crescent4, alt: "Golden Crescent Handbag — open top view" },
     ],
   },
   {

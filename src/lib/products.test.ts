@@ -63,7 +63,6 @@ describe("Party & Clutch Bags listing", () => {
       ["Golden Traditional Potli Bag", undefined],
       ["Silver Potli Bag", undefined],
       ["Golden Traditional Designer Potli Bag", undefined],
-      ["Golden Crescent Handbag", undefined],
       ["Maroon Potli Bag", undefined],
       ["Gold Embellished Round Handle Clutch", undefined],
       ["Red & Green Velvet Potli Bag", undefined],
@@ -77,10 +76,9 @@ describe("Party & Clutch Bags listing", () => {
     expect(bag?.newArrival).toBeUndefined();
   });
 
-  test("Golden Crescent Handbag has its 4 photos, model photo first", () => {
-    const bag = products.find((p) => p.id === "golden-crescent-handbag");
-    expect(bag?.gallery?.map((g) => g.src.split("/").pop())).toEqual(["crescent-1-cream.png", "crescent-2-stones.jpg", "crescent-3-side.jpg", "crescent-4-top.jpg"]);
-    expect(bag?.image).toBe(bag?.gallery?.[0]?.src);
+  test("Golden Crescent Handbag is removed from the catalogue", () => {
+    expect(products.some((p) => p.id === "golden-crescent-handbag")).toBe(false);
+    expect(products.some((p) => p.name === "Golden Crescent Handbag")).toBe(false);
   });
 
   test("Golden Potli Bag has its 3 golden photos, hand-held photo first", () => {

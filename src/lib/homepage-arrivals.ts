@@ -1,5 +1,4 @@
 import { products } from "./products";
-import crescent from "@/assets/new-arrivals/golden-crescent.png.asset.json";
 import peacock from "@/assets/new-arrivals/peacock-earrings.png.asset.json";
 import greenRed from "@/assets/new-arrivals/green-red-earrings.png.asset.json";
 import emerald from "@/assets/new-arrivals/emerald-earrings.png.asset.json";
@@ -14,7 +13,6 @@ import waistClutch from "@/assets/new-arrivals/gold-waist-clutch.png.asset.json"
 
 // Homepage-only photo selection: never overwrite catalogue images or galleries.
 const selection = [
-  ["golden-crescent-handbag", crescent.url],
   ["na-4", shellClutch.url],
   ["elegant-waist-clutch-gold", waistClutch.url],
   ["peacock-design-pink-green-gold-jhumka-earrings", peacock.url],
