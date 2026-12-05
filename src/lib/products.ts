@@ -155,7 +155,6 @@ import roundChainDisplay from "@/assets/brass-earrings/round-chain-green-display
 import roundChainModel from "@/assets/brass-earrings/round-chain-green-model.webp.asset.json";
 import goldRoundHandleModel from "@/assets/gold-round-handle-clutch/grc-1-model.png.asset.json";
 import goldRoundHandlePaisley from "@/assets/gold-round-handle-clutch/grc-2-paisley.png.asset.json";
-import goldRoundHandleCrescent from "@/assets/gold-round-handle-clutch/grc-3-crescent.png.asset.json";
 
 // Branding-only edits of the corresponding originals; gallery order and patterns stay intact.
 const bcc1 = bcc1Asset.url;
@@ -946,8 +945,7 @@ export const products: Product[] = [
     image: goldRoundHandleModel.url,
     gallery: [
       { src: goldRoundHandleModel.url, alt: "Gold Embellished Round Handle Clutch held by a model in a cream outfit" },
-      { src: goldRoundHandlePaisley.url, alt: "Gold Embellished Round Handle Clutch — paisley product-only photo" },
-      { src: goldRoundHandleCrescent.url, alt: "Gold Embellished Round Handle Clutch — crescent product-only photo" },
+      { src: goldRoundHandlePaisley.url, alt: "Gold Embellished Round Handle Clutch — golden paisley front and side product photo" },
     ],
   },
 ];
