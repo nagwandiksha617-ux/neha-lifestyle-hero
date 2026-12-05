@@ -187,7 +187,7 @@ describe("Bags menu categories", () => {
     ]);
   });
 
-  test("Gold Embellished Round Handle Clutch is a separate listing with its own photo and details pending", () => {
+  test("Gold Embellished Round Handle Clutch keeps its model photo first, followed by both product-only photos", () => {
     const matches = products.filter((p) => p.name === "Gold Embellished Round Handle Clutch");
     expect(matches).toHaveLength(1);
     const clutch = matches[0];
@@ -197,7 +197,7 @@ describe("Bags menu categories", () => {
     expect(clutch.categorySlug).toBe("party-clutch-bags");
     const photo = clutch.gallery?.[0];
     if (!photo) throw new Error("Gold Embellished Round Handle Clutch has no photo");
-    expect(clutch.gallery?.map((g) => g.src.split("/").pop())).toEqual(["grc-1-model.png"]);
+    expect(clutch.gallery?.map((g) => g.src.split("/").pop())).toEqual(["grc-1-model.png", "grc-2-paisley.png", "grc-3-crescent.png"]);
     expect(clutch.image).toBe(photo.src);
     expect(clutch.price).toBeUndefined();
     expect(clutch.material).toBeUndefined();
