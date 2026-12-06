@@ -1,5 +1,7 @@
 # Static shared-hosting migration (FTP, no Node at runtime)
 
+- [x] Update only seven confirmed Brass clutch/potli names and prices; matching collection cards and detail pages verified on desktop/mobile, galleries and categories unchanged.
+
 - [x] Gold Embellished Round Handle Clutch added as a separate Clutch Bags listing from the uploaded photo only; price/material/size left unset, existing products untouched, sitemap entry added; 135 tests and desktop/mobile card, detail and collection checks passed.
 
 - [x] Added the three approved Brass Earrings listings with reviewed colour variants and product-first galleries; image H unused, prices unset, all 58 existing products unchanged; 130 tests and desktop/mobile colour/gallery checks passed.

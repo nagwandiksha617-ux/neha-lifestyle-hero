@@ -193,7 +193,8 @@ export const products: Product[] = [
   {
     id: "na-4",
     bagCategorySlug: "clutch-bags",
-    name: "Silver Shell Embellished Clutch",
+    name: "Silver Finish Brass Shell Embellished Clutch",
+    price: 1550,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     image: shell1,
@@ -234,7 +235,8 @@ export const products: Product[] = [
   {
     id: "elegant-waist-clutch-silver",
     bagCategorySlug: "clutch-bags",
-    name: "Elegant Waist Clutch",
+    name: "Silver Finish Brass Elegant Waist Clutch",
+    price: 1550,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     colour: "Silver",
@@ -249,7 +251,8 @@ export const products: Product[] = [
   {
     id: "elegant-waist-clutch-gold",
     bagCategorySlug: "clutch-bags",
-    name: "Elegant Waist Clutch",
+    name: "Golden Brass Elegant Waist Clutch",
+    price: 1550,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     colour: "Gold",
@@ -263,7 +266,8 @@ export const products: Product[] = [
   {
     id: "golden-traditional-potli-bag",
     bagCategorySlug: "potli-bags",
-    name: "Golden Traditional Potli Bag",
+    name: "Golden Brass Traditional Potli Bag",
+    price: 1530,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     description:
@@ -279,7 +283,8 @@ export const products: Product[] = [
   {
     id: "silver-potli-bag",
     bagCategorySlug: "potli-bags",
-    name: "Silver Potli Bag",
+    name: "Silver Finish Brass Potli Bag",
+    price: 1350,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     image: potli1,
@@ -292,7 +297,8 @@ export const products: Product[] = [
   {
     id: "golden-traditional-designer-potli-bag",
     bagCategorySlug: "potli-bags",
-    name: "Golden Traditional Designer Potli Bag",
+    name: "Golden Brass Traditional Designer Potli Bag",
+    price: 1450,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     image: goldPotli1,
@@ -922,7 +928,8 @@ export const products: Product[] = [
   {
     id: "gold-embellished-round-handle-clutch",
     bagCategorySlug: "clutch-bags",
-    name: "Gold Embellished Round Handle Clutch",
+    name: "Golden Brass Round Handle Clutch",
+    price: 1750,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     image: goldRoundHandleModel.url,

@@ -32,6 +32,13 @@ describe("Confirmed Tote and Handbag prices", () => {
   test("unrelated products retain unconfirmed prices", () => {
     const names = new Set<string>([
       ...confirmed.map(([name]) => name),
+      "Silver Finish Brass Shell Embellished Clutch",
+      "Silver Finish Brass Elegant Waist Clutch",
+      "Golden Brass Elegant Waist Clutch",
+      "Golden Brass Round Handle Clutch",
+      "Golden Brass Traditional Potli Bag",
+      "Silver Finish Brass Potli Bag",
+      "Golden Brass Traditional Designer Potli Bag",
       "Blue Stone Oxidised Silver Brass Jhumka Earrings",
       "Antique Silver Gold-Tone Chain Brass Jhumka Earrings",
       "Ruby Red Oxidised Silver Brass Long Jhumka Earrings",
@@ -57,19 +64,19 @@ describe("Confirmed Tote and Handbag prices", () => {
 describe("Party & Clutch Bags listing", () => {
   test("lists every product assigned to the Party & Clutch Bags category", () => {
     expect(productsForCategoryPage("party-clutch-bags").map((p) => [p.name, p.colour])).toEqual([
-      ["Silver Shell Embellished Clutch", undefined],
-      ["Elegant Waist Clutch", "Silver"],
-      ["Elegant Waist Clutch", "Gold"],
-      ["Golden Traditional Potli Bag", undefined],
-      ["Silver Potli Bag", undefined],
-      ["Golden Traditional Designer Potli Bag", undefined],
+      ["Silver Finish Brass Shell Embellished Clutch", undefined],
+      ["Silver Finish Brass Elegant Waist Clutch", "Silver"],
+      ["Golden Brass Elegant Waist Clutch", "Gold"],
+      ["Golden Brass Traditional Potli Bag", undefined],
+      ["Silver Finish Brass Potli Bag", undefined],
+      ["Golden Brass Traditional Designer Potli Bag", undefined],
       ["Maroon Potli Bag", undefined],
-      ["Gold Embellished Round Handle Clutch", undefined],
+      ["Golden Brass Round Handle Clutch", undefined],
       ["Red & Green Velvet Potli Bag", undefined],
     ]);
   });
 
-  test("Golden Traditional Potli Bag has its 4 photos, model photo first, price pending", () => {
+  test("Golden Brass Traditional Potli Bag has its 4 photos, model photo first", () => {
     const bag = products.find((p) => p.id === "golden-traditional-potli-bag");
     expect(bag?.gallery?.map((g) => g.src.split("/").pop())).toEqual(["gtp-1-model.png", "gtp-2-front.jpg", "gtp-3-open.jpg", "gtp-4-front.jpg"]);
     expect(bag?.image).toBe(bag?.gallery?.[0]?.src);
@@ -88,14 +95,14 @@ describe("Party & Clutch Bags listing", () => {
     expect(potli?.image).toBe(potli?.gallery?.[0]?.src);
   });
 
-  test("Silver Potli Bag is separate with its 3 silver photos, model photo first", () => {
+  test("Silver Finish Brass Potli Bag is separate with its 3 silver photos, model photo first", () => {
     const potli = products.find((p) => p.id === "silver-potli-bag");
     const files = potli?.gallery?.map((g) => g.src.split("/").pop());
     expect(files).toEqual(["silver-potli-1-model-pink.png", "silver-potli-2-front.jpg", "silver-potli-3-handle.jpg"]);
     expect(potli?.image).toBe(potli?.gallery?.[0]?.src);
   });
 
-  test("Silver Shell Embellished Clutch has its 4 photos in order, model photo first", () => {
+  test("Silver Finish Brass Shell Embellished Clutch has its 4 photos in order, model photo first", () => {
     const shell = products.find((p) => p.id === "na-4");
     expect(shell?.gallery?.map((g) => g.src.split("/").pop())).toEqual(["shell-1-model.png", "shell-2-open.jpg", "shell-3-angled.jpg", "shell-4-chain.jpg"]);
     expect(shell?.image).toBe(shell?.gallery?.[0]?.src);
@@ -178,39 +185,39 @@ describe("Bags menu categories", () => {
 
   test("Clutch Bags lists only the clutch products", () => {
     expect(names("clutch-bags")).toEqual([
-      ["Silver Shell Embellished Clutch", undefined],
-      ["Elegant Waist Clutch", "Silver"],
-      ["Elegant Waist Clutch", "Gold"],
-      ["Gold Embellished Round Handle Clutch", undefined],
+      ["Silver Finish Brass Shell Embellished Clutch", undefined],
+      ["Silver Finish Brass Elegant Waist Clutch", "Silver"],
+      ["Golden Brass Elegant Waist Clutch", "Gold"],
+      ["Golden Brass Round Handle Clutch", undefined],
     ]);
   });
 
-  test("Gold Embellished Round Handle Clutch keeps only its model photo and golden paisley product photo", () => {
-    const matches = products.filter((p) => p.name === "Gold Embellished Round Handle Clutch");
+  test("Golden Brass Round Handle Clutch keeps only its model photo and golden paisley product photo", () => {
+    const matches = products.filter((p) => p.name === "Golden Brass Round Handle Clutch");
     expect(matches).toHaveLength(1);
     const clutch = matches[0];
-    if (!clutch) throw new Error("Missing product: Gold Embellished Round Handle Clutch");
+    if (!clutch) throw new Error("Missing product: Golden Brass Round Handle Clutch");
     expect(clutch.id).toBe("gold-embellished-round-handle-clutch");
     expect(clutch.bagCategorySlug).toBe("clutch-bags");
     expect(clutch.categorySlug).toBe("party-clutch-bags");
     const photo = clutch.gallery?.[0];
-    if (!photo) throw new Error("Gold Embellished Round Handle Clutch has no photo");
+    if (!photo) throw new Error("Golden Brass Round Handle Clutch has no photo");
     expect(clutch.gallery?.map((g) => g.src.split("/").pop())).toEqual(["grc-1-model.png", "grc-2-paisley.png"]);
     expect(new Set(clutch.gallery?.map((g) => g.src)).size).toBe(2);
     expect(clutch.image).toBe(photo.src);
-    expect(clutch.price).toBeUndefined();
+    expect(clutch.price).toBe(1750);
     expect(clutch.material).toBeUndefined();
     expect(clutch.description).toBeUndefined();
-    expect(productPrice(clutch)).toBe("Price to be updated");
+    expect(productPrice(clutch)).toBe("₹1,750");
     expect(clutch.newArrival).toBeUndefined();
   });
 
   test("Potli Bags lists only the potli products", () => {
     expect(names("potli-bags")).toEqual([
       ["Green Pearl Embroidered Potli Bag", undefined],
-      ["Golden Traditional Potli Bag", undefined],
-      ["Silver Potli Bag", undefined],
-      ["Golden Traditional Designer Potli Bag", undefined],
+      ["Golden Brass Traditional Potli Bag", undefined],
+      ["Silver Finish Brass Potli Bag", undefined],
+      ["Golden Brass Traditional Designer Potli Bag", undefined],
       ["Maroon Potli Bag", undefined],
       ["Red & Green Velvet Potli Bag", undefined],
     ]);
