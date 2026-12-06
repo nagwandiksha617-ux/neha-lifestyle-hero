@@ -12,6 +12,8 @@ const confirmed = [
   ["golden-traditional-potli-bag", "Golden Brass Traditional Potli Bag", 1530, "potli-bags", "₹1,530", "gtp-1-model.png"],
   ["silver-potli-bag", "Silver Finish Brass Potli Bag", 1350, "potli-bags", "₹1,350", "silver-potli-1-model-pink.png"],
   ["golden-traditional-designer-potli-bag", "Golden Brass Traditional Designer Potli Bag", 1450, "potli-bags", "₹1,450", "golden-potli-1-hand.png"],
+  ["na-5", "Red & Green Velvet Potli Bag", 1840, "potli-bags", "₹1,840", "velvet-potli-1-model.png"],
+  ["maroon-potli-bag", "Maroon Potli Bag", 1840, "potli-bags", "₹1,840", "maroon-potli-1-model.png"],
 ] as const;
 
 for (const [id, name, price, category, formatted, photo] of confirmed) {

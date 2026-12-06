@@ -39,6 +39,8 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Golden Brass Traditional Potli Bag",
       "Silver Finish Brass Potli Bag",
       "Golden Brass Traditional Designer Potli Bag",
+      "Red & Green Velvet Potli Bag",
+      "Maroon Potli Bag",
       "Blue Stone Oxidised Silver Brass Jhumka Earrings",
       "Antique Silver Gold-Tone Chain Brass Jhumka Earrings",
       "Ruby Red Oxidised Silver Brass Long Jhumka Earrings",
@@ -154,18 +156,17 @@ describe("Party & Clutch Bags listing", () => {
     expect(bag?.newArrival).toBeUndefined();
   });
 
-  test("Green Pearl Embroidered Potli Bag has its 4 photos, dark background first", () => {
-    const bag = products.find((p) => p.id === "na-6");
-    expect(bag?.gallery?.map((g) => g.src.split("/").pop())).toEqual(["gpp-4-dark.png", "gpp-1-light.png", "gpp-2-side.png", "gpp-3-back.png"]);
-    expect(bag?.image).toBe(bag?.gallery?.[0]?.src);
+  test("Green Pearl Embroidered Potli Bag is removed from the website", () => {
+    expect(products.find((p) => p.id === "na-6")).toBeUndefined();
+    expect(products.some((p) => p.name === "Green Pearl Embroidered Potli Bag")).toBe(false);
   });
 
   test("New Arrivals is empty until new products are provided", () => {
     expect(newArrivals()).toEqual([]);
   });
 
-  test("the three owned former New Arrivals products remain listed on the website", () => {
-    const ids = ["na-4", "na-5", "na-6"];
+  test("the two owned former New Arrivals products remain listed on the website", () => {
+    const ids = ["na-4", "na-5"];
     for (const id of ids) {
       expect(products.find((p) => p.id === id)).toBeDefined();
     }
@@ -214,7 +215,6 @@ describe("Bags menu categories", () => {
 
   test("Potli Bags lists only the potli products", () => {
     expect(names("potli-bags")).toEqual([
-      ["Green Pearl Embroidered Potli Bag", undefined],
       ["Golden Brass Traditional Potli Bag", undefined],
       ["Silver Finish Brass Potli Bag", undefined],
       ["Golden Brass Traditional Designer Potli Bag", undefined],

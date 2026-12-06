@@ -28,10 +28,6 @@ import gtp1 from "@/assets/golden-traditional-potli/gtp-1-model.png";
 import gtp2 from "@/assets/golden-traditional-potli/gtp-2-front.jpg";
 import gtp3 from "@/assets/golden-traditional-potli/gtp-3-open.jpg";
 import gtp4 from "@/assets/golden-traditional-potli/gtp-4-front.jpg";
-import gpp1 from "@/assets/green-pearl-potli/gpp-1-light.png";
-import gpp2 from "@/assets/green-pearl-potli/gpp-2-side.png";
-import gpp3 from "@/assets/green-pearl-potli/gpp-3-back.png";
-import gpp4 from "@/assets/green-pearl-potli/gpp-4-dark.png";
 import bcc1Asset from "@/assets/brown-checkered-crossbody/bcc-1-model.png.asset.json";
 import bcc2Asset from "@/assets/brown-checkered-crossbody/bcc-2-front.png.asset.json";
 import bcc3Asset from "@/assets/brown-checkered-crossbody/bcc-3-back.png.asset.json";
@@ -209,6 +205,7 @@ export const products: Product[] = [
     id: "na-5",
     bagCategorySlug: "potli-bags",
     name: "Red & Green Velvet Potli Bag",
+    price: 1840,
     category: "Potli Bags",
     categorySlug: "party-clutch-bags",
     showLastOnCategoryPage: true,
@@ -217,19 +214,6 @@ export const products: Product[] = [
       { src: vp1, alt: "Green velvet potli bag with gold filigree held by a model in a traditional outfit" },
       { src: vp2, alt: "Green velvet potli bag — gold filigree, beaded handle and hanging beads" },
       { src: vp3, alt: "Green and maroon velvet potli bags shown together" },
-    ],
-  },
-  {
-    id: "na-6",
-    bagCategorySlug: "potli-bags",
-    name: "Green Pearl Embroidered Potli Bag",
-    category: "Potli Bags",
-    image: gpp4,
-    gallery: [
-      { src: gpp4, alt: "Green pearl-embroidered potli bag on a dark luxurious background" },
-      { src: gpp1, alt: "Green pearl-embroidered potli bag on a soft light background" },
-      { src: gpp2, alt: "Green pearl-embroidered potli bag — side view on white" },
-      { src: gpp3, alt: "Green pearl-embroidered potli bag — back view on white" },
     ],
   },
   {
@@ -312,6 +296,7 @@ export const products: Product[] = [
     id: "maroon-potli-bag",
     bagCategorySlug: "potli-bags",
     name: "Maroon Potli Bag",
+    price: 1840,
     category: "Party & Clutch Bags",
     categorySlug: "party-clutch-bags",
     image: mp1,
