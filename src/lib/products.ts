@@ -427,13 +427,14 @@ export const products: Product[] = [
   },
   {
     id: "navy-blue-silver-crystal-necklace-set",
-    name: "Navy Blue & Silver Crystal Necklace Set",
+    name: "Navy Blue & Silver AD Crystal Necklace Set",
+    price: 1150,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: navyDisplay.url,
     gallery: [
-      { src: navyDisplay.url, alt: "Navy Blue & Silver Crystal Necklace Set — product display on white background" },
-      { src: navyModel.url, alt: "Model wearing the Navy Blue & Silver Crystal Necklace Set" },
+      { src: navyDisplay.url, alt: "Navy Blue & Silver AD Crystal Necklace Set — product display on white background" },
+      { src: navyModel.url, alt: "Model wearing the Navy Blue & Silver AD Crystal Necklace Set" },
     ],
   },
   {
@@ -471,18 +472,20 @@ export const products: Product[] = [
   },
   {
     id: "gold-multi-layer-ruby-necklace-set",
-    name: "Gold Multi-Layer Ruby Necklace Set",
+    name: "Gold Multi-Layer Ruby Brass Necklace Set",
+    price: 2840,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: rubyMultilayerDisplay.url,
     gallery: [
-      { src: rubyMultilayerDisplay.url, alt: "Gold Multi-Layer Ruby Necklace Set — product display on white background" },
-      { src: rubyMultilayerModel.url, alt: "Model wearing the Gold Multi-Layer Ruby Necklace Set" },
+      { src: rubyMultilayerDisplay.url, alt: "Gold Multi-Layer Ruby Brass Necklace Set — product display on white background" },
+      { src: rubyMultilayerModel.url, alt: "Model wearing the Gold Multi-Layer Ruby Brass Necklace Set" },
     ],
   },
   {
     id: "green-pink-peacock-designer-necklace-set",
     name: "Green & Pink Peacock Designer Necklace Set",
+    price: 2840,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: peacockDisplay.url,
@@ -505,6 +508,7 @@ export const products: Product[] = [
   {
     id: "maroon-deer-pendant-statement-necklace-set",
     name: "Maroon Deer Pendant Statement Necklace Set",
+    price: 3140,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: maroonDeerDisplay.url,
@@ -516,6 +520,7 @@ export const products: Product[] = [
   {
     id: "antique-gold-temple-elephant-necklace-set",
     name: "Antique Gold Temple Elephant Necklace Set",
+    price: 1299,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: templeElephantDisplay.url,
@@ -527,6 +532,7 @@ export const products: Product[] = [
   {
     id: "gold-black-pink-beaded-statement-necklace-set",
     name: "Gold, Black & Pink Beaded Statement Necklace Set",
+    price: 1150,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: blackPinkBeadedDisplay.url,
@@ -538,6 +544,7 @@ export const products: Product[] = [
   {
     id: "green-white-pearl-long-necklace-set",
     name: "Green & White Pearl Long Necklace Set",
+    price: 1480,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: greenWhitePearlDisplay.url,
@@ -549,6 +556,7 @@ export const products: Product[] = [
   {
     id: "green-gold-traditional-long-necklace-set",
     name: "Green & Gold Traditional Long Necklace Set",
+    price: 1699,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: greenGoldLongDisplay.url,

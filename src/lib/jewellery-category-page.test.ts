@@ -3,7 +3,7 @@ import { jewelleryCategorySections } from "./jewellery-category-page";
 import { products } from "./products";
 import { productPhotos } from "./product-card-photos";
 
-const confirmedEarringPrices: Record<string, string> = {
+const confirmedCardPrices: Record<string, string> = {
   "blue-stone-oxidised-silver-jhumka-earrings": "₹480",
   "antique-silver-gold-tone-chain-jhumka-earrings": "₹780",
   "ruby-red-oxidised-silver-long-jhumka-earrings": "₹650",
@@ -14,6 +14,14 @@ const confirmedEarringPrices: Record<string, string> = {
   "brass-floral-hoop-jhumka-earrings": "₹550",
   "brass-lotus-floral-drop-earrings": "₹349",
   "brass-round-motif-chain-jhumka-earrings": "₹985",
+  "navy-blue-silver-crystal-necklace-set": "₹1,150",
+  "gold-multi-layer-ruby-necklace-set": "₹2,840",
+  "green-pink-peacock-designer-necklace-set": "₹2,840",
+  "maroon-deer-pendant-statement-necklace-set": "₹3,140",
+  "antique-gold-temple-elephant-necklace-set": "₹1,299",
+  "gold-black-pink-beaded-statement-necklace-set": "₹1,150",
+  "green-white-pearl-long-necklace-set": "₹1,480",
+  "green-gold-traditional-long-necklace-set": "₹1,699",
 };
 
 describe("Jewellery CategoryPage data", () => {
@@ -54,7 +62,7 @@ describe("Jewellery CategoryPage data", () => {
       expect(card.images).toEqual(productPhotos(product).map((photo) => photo.src));
       expect(card.image).toBe(card.images[0] ?? null);
       expect(card.image2).toBe(card.images[1] ?? null);
-      expect(card.price).toBe(confirmedEarringPrices[card.id] ?? "Price to be updated");
+      expect(card.price).toBe(confirmedCardPrices[card.id] ?? "Price to be updated");
     }
   });
 

@@ -51,6 +51,14 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Brass Floral Hoop Jhumka Earrings",
       "Brass Lotus Floral Drop Earrings",
       "Brass Round Motif Chain Jhumka Earrings",
+      "Navy Blue & Silver AD Crystal Necklace Set",
+      "Gold Multi-Layer Ruby Brass Necklace Set",
+      "Green & Pink Peacock Designer Necklace Set",
+      "Maroon Deer Pendant Statement Necklace Set",
+      "Antique Gold Temple Elephant Necklace Set",
+      "Gold, Black & Pink Beaded Statement Necklace Set",
+      "Green & White Pearl Long Necklace Set",
+      "Green & Gold Traditional Long Necklace Set",
     ]);
     expect(products.filter((p) => !names.has(p.name)).every((p) => p.price === undefined)).toBe(true);
   });

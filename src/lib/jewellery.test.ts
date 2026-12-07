@@ -13,11 +13,11 @@ test("Jewellery collection arrivals remain empty after the old arrivals were cle
 });
 
 const sets: Array<[string, string, string, string?]> = [
-  ["Navy Blue & Silver Crystal Necklace Set", "navy-silver", "png"],
+  ["Navy Blue & Silver AD Crystal Necklace Set", "navy-silver", "png"],
   ["Pink & Gold Statement Necklace Set", "pink-gold", "png"],
   ["Gold & Ruby Red Necklace Set", "gold-ruby", "png"],
   ["Pearl, Pink & Green Ethnic Necklace Set", "pearl-pink-green", "png"],
-  ["Gold Multi-Layer Ruby Necklace Set", "ruby-multilayer", "png"],
+  ["Gold Multi-Layer Ruby Brass Necklace Set", "ruby-multilayer", "png"],
   ["Green & Pink Peacock Designer Necklace Set", "peacock-green-pink", "png"],
   ["Gold, White & Pink Kundan Necklace Set", "kundan-white-pink", "png"],
   ["Maroon Deer Pendant Statement Necklace Set", "maroon-deer", "png"],
@@ -64,8 +64,8 @@ const approvedMoves: Record<string, string> = {
 test("jewellery-sets lists exactly 15 approved products without duplicates", () => {
   const listed = productsForCategoryPage("jewellery-sets");
   expect(listed.map((product) => product.name)).toEqual([
-  "Navy Blue & Silver Crystal Necklace Set",
-  "Gold Multi-Layer Ruby Necklace Set",
+  "Navy Blue & Silver AD Crystal Necklace Set",
+  "Gold Multi-Layer Ruby Brass Necklace Set",
   "Green & Pink Peacock Designer Necklace Set",
   "Maroon Deer Pendant Statement Necklace Set",
   "Antique Gold Temple Elephant Necklace Set",
@@ -128,14 +128,25 @@ test("earrings lists exactly 10 approved products without duplicates", () => {
   expect(new Set(listed.map((product) => product.id)).size).toBe(10);
 });
 
+const confirmedNecklacePrices: Record<string, number> = {
+  "Navy Blue & Silver AD Crystal Necklace Set": 1150,
+  "Gold Multi-Layer Ruby Brass Necklace Set": 2840,
+  "Green & Pink Peacock Designer Necklace Set": 2840,
+  "Maroon Deer Pendant Statement Necklace Set": 3140,
+  "Antique Gold Temple Elephant Necklace Set": 1299,
+  "Gold, Black & Pink Beaded Statement Necklace Set": 1150,
+  "Green & White Pearl Long Necklace Set": 1480,
+  "Green & Gold Traditional Long Necklace Set": 1699,
+};
+
 for (const [name, prefix, displayExt, modelExt = "png"] of sets) {
-  test(`${name} keeps its own display photo first and model photo second, with details pending`, () => {
+  test(`${name} keeps its matched photos, category and confirmed catalogue facts`, () => {
     const product = products.find((p) => p.name === name);
     expect(product?.gallery?.map((photo) => photo.src.split("/").pop())).toEqual([`${prefix}-display.${displayExt}`, `${prefix}-model.${modelExt}`]);
     expect(product?.image).toBe(product?.gallery?.[0]?.src);
     expect(product?.categorySlug).toBe(approvedMoves[name] ?? "jewellery-sets");
     expect(product?.description).toBeUndefined();
-    expect(product).not.toHaveProperty("price");
+    expect(product?.price).toBe(confirmedNecklacePrices[name]);
     expect(product).not.toHaveProperty("materials");
     expect(product).not.toHaveProperty("discount");
   });

@@ -81,7 +81,7 @@ function ProductCard({
       <h3 className={`mt-1.5 line-clamp-2 h-[50px] text-center text-xl font-medium leading-tight text-[#2B1D20] ${serif}`}>
         {p.href ? <a href={p.href}>{p.name}</a> : p.name}
       </h3>
-      <p className="my-2 text-center text-[13px] text-[#6B5B5E]">{priceText(p.price)}</p>
+      <p className="my-2 text-center text-[13px] font-semibold text-[#6B2737]">{priceText(p.price)}</p>
       <div className="flex gap-2">
         <button onClick={() => onAdd?.(p)} className="h-11 flex-1 bg-[#6B2737] text-xs font-semibold tracking-[.14em] text-[#FDF3EC] hover:bg-[#561F2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B2737]">
           Add to Cart
