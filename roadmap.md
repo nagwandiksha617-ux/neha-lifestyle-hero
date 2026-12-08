@@ -39,3 +39,5 @@
 - [ ] Cutover checklist and post-deploy verification
 
 Standing constraints: preserve existing design, product data and galleries exactly; no cart, checkout, payments, COD, or ordering; never make the storage bucket public; never expose the service role key in frontend code; user connects their own external Supabase project (Settings → External Supabase) — do not enable Lovable Cloud.
+
+- [x] Updated only the three confirmed Oxidised necklace prices (Elephant Motif 480, Gold Coin Pendant 480, Green Stone Butterfly 580); names, photos, galleries and categories preserved; 159 tests and desktop/mobile card, Jewellery-page and detail checks passed.

@@ -33,6 +33,9 @@ const confirmedCardPrices: Record<string, string> = {
   "maroon-thread-green-stone-oxidised-necklace-set": "₹960",
   "antique-silver-oxidised-cascade-necklace-set": "₹480",
   "silver-floral-pearl-pendant-necklace-set": "₹480",
+  "antique-silver-elephant-motif-necklace-set": "₹480",
+  "antique-silver-gold-coin-pendant-necklace-set": "₹480",
+  "green-stone-butterfly-pendant-necklace-set": "₹580",
 };
 
 describe("Jewellery CategoryPage data", () => {

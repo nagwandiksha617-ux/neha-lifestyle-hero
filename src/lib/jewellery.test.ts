@@ -148,6 +148,9 @@ const confirmedNecklacePrices: Record<string, number> = {
   "Maroon Thread & Green Stone Oxidised Necklace Set": 960,
   "Antique Silver Oxidised Cascade Necklace Set": 480,
   "Silver Floral Pearl Pendant Necklace Set": 480,
+  "Antique Silver Elephant Motif Necklace Set": 480,
+  "Antique Silver Gold Coin Pendant Necklace Set": 480,
+  "Green Stone Butterfly Pendant Necklace Set": 580,
 };
 
 for (const [name, prefix, displayExt, modelExt = "png"] of sets) {

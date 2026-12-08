@@ -640,6 +640,7 @@ export const products: Product[] = [
   {
     id: "antique-silver-elephant-motif-necklace-set",
     name: "Antique Silver Elephant Motif Necklace Set",
+    price: 480,
     category: "Jewellery Sets",
     categorySlug: "ethnic-jewellery",
     image: elephantMotifDisplay.url,
@@ -651,6 +652,7 @@ export const products: Product[] = [
   {
     id: "antique-silver-gold-coin-pendant-necklace-set",
     name: "Antique Silver Gold Coin Pendant Necklace Set",
+    price: 480,
     category: "Jewellery Sets",
     categorySlug: "ethnic-jewellery",
     image: goldCoinPendantDisplay.url,
@@ -685,6 +687,7 @@ export const products: Product[] = [
   {
     id: "green-stone-butterfly-pendant-necklace-set",
     name: "Green Stone Butterfly Pendant Necklace Set",
+    price: 580,
     category: "Jewellery Sets",
     categorySlug: "ethnic-jewellery",
     image: greenButterflyDisplay.url,

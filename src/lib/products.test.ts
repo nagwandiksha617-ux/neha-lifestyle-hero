@@ -70,6 +70,9 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Maroon Thread & Green Stone Oxidised Necklace Set",
       "Antique Silver Oxidised Cascade Necklace Set",
       "Silver Floral Pearl Pendant Necklace Set",
+      "Antique Silver Elephant Motif Necklace Set",
+      "Antique Silver Gold Coin Pendant Necklace Set",
+      "Green Stone Butterfly Pendant Necklace Set",
     ]);
     expect(products.filter((p) => !names.has(p.name)).every((p) => p.price === undefined)).toBe(true);
   });
