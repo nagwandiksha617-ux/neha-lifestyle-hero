@@ -1,5 +1,7 @@
 # Static shared-hosting migration (FTP, no Node at runtime)
 
+- [x] Updated only the eleven confirmed Necklace Set and Oxidised names/prices; all photos, gallery order, categories and prior prices preserved; 156 tests and desktop/mobile card, detail-gallery and burgundy weight-600 price checks passed.
+
 - [x] Updated eight confirmed Necklace Set names/prices and made all existing prices darker and semi-bold; 145 tests and desktop/mobile card, detail, gallery and priced-collection checks passed.
 
 - [x] Update only seven confirmed Brass clutch/potli names and prices; matching collection cards and detail pages verified on desktop/mobile, galleries and categories unchanged.

@@ -22,6 +22,17 @@ const confirmedCardPrices: Record<string, string> = {
   "gold-black-pink-beaded-statement-necklace-set": "₹1,150",
   "green-white-pearl-long-necklace-set": "₹1,480",
   "green-gold-traditional-long-necklace-set": "₹1,699",
+  "golden-green-medallion-necklace-set": "₹550",
+  "black-krishna-face-pendant-necklace-set": "₹645",
+  "traditional-green-meenakari-gold-necklace-set": "₹980",
+  "multicolor-geometric-pendant-necklace-set": "₹2,650",
+  "navy-blue-floral-statement-necklace-set": "₹2,850",
+  "green-deer-motif-necklace-set": "₹3,140",
+  "multicolor-stone-statement-necklace-set": "₹1,580",
+  "antique-silver-oxidised-floral-necklace-set": "₹550",
+  "maroon-thread-green-stone-oxidised-necklace-set": "₹960",
+  "antique-silver-oxidised-cascade-necklace-set": "₹480",
+  "silver-floral-pearl-pendant-necklace-set": "₹480",
 };
 
 describe("Jewellery CategoryPage data", () => {
@@ -77,7 +88,7 @@ describe("Jewellery CategoryPage data", () => {
       if (!product) throw new Error(`Missing product ${id}`);
       expect(product.name).toBe(name);
       expect(product.categorySlug).toBe(id === "multicolor-gemstone-necklace-set" ? "wedding-occasion-jewellery" : "jewellery-sets");
-      expect(product.price).toBeUndefined();
+      expect(product.price).toBe(id === "green-deer-motif-necklace-set" ? 3140 : id === "multicolor-stone-statement-necklace-set" ? 1580 : undefined);
       const files = product.gallery?.map((photo) => photo.src.split("/").pop());
       expect(files).toEqual([displayFile, modelFile]);
       expect(product.image).toBe(product.gallery?.[0]?.src ?? null);

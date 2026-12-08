@@ -37,8 +37,8 @@ const sets: Array<[string, string, string, string?]> = [
   ["Traditional Green Meenakari Gold Necklace Set", "green-meenakari", "png"],
   ["Green Stone Butterfly Pendant Necklace Set", "green-butterfly", "jpg"],
   ["Royal Purple Beaded Statement Necklace Set", "royal-purple", "png"],
-  ["Multicolor Geometric Pendant Necklace Set", "multicolor-geometric", "png"],
-  ["Navy Blue Floral Statement Necklace Set", "navy-floral", "png"],
+  ["Turquoise Stone Multicolor Geometric Pendant Necklace Set", "multicolor-geometric", "png"],
+  ["Turquoise Stone Navy Blue Floral Statement Necklace Set", "navy-floral", "png"],
   ["Multicolor Gemstone Necklace Set", "multicolor-gemstone", "webp", "webp"],
   ["Green Deer Motif Necklace Set", "green-deer", "webp", "webp"],
   ["Multicolor Stone Statement Necklace Set", "multicolor-statement", "webp", "webp"],
@@ -75,8 +75,8 @@ test("jewellery-sets lists exactly 15 approved products without duplicates", () 
   "Golden Green Medallion Necklace Set",
   "Black Krishna Face Pendant Necklace Set",
   "Traditional Green Meenakari Gold Necklace Set",
-  "Multicolor Geometric Pendant Necklace Set",
-  "Navy Blue Floral Statement Necklace Set",
+  "Turquoise Stone Multicolor Geometric Pendant Necklace Set",
+  "Turquoise Stone Navy Blue Floral Statement Necklace Set",
   "Green Deer Motif Necklace Set",
   "Multicolor Stone Statement Necklace Set"
 ]);
@@ -137,6 +137,17 @@ const confirmedNecklacePrices: Record<string, number> = {
   "Gold, Black & Pink Beaded Statement Necklace Set": 1150,
   "Green & White Pearl Long Necklace Set": 1480,
   "Green & Gold Traditional Long Necklace Set": 1699,
+  "Golden Green Medallion Necklace Set": 550,
+  "Black Krishna Face Pendant Necklace Set": 645,
+  "Traditional Green Meenakari Gold Necklace Set": 980,
+  "Turquoise Stone Multicolor Geometric Pendant Necklace Set": 2650,
+  "Turquoise Stone Navy Blue Floral Statement Necklace Set": 2850,
+  "Green Deer Motif Necklace Set": 3140,
+  "Multicolor Stone Statement Necklace Set": 1580,
+  "Antique Silver Oxidised Floral Necklace Set": 550,
+  "Maroon Thread & Green Stone Oxidised Necklace Set": 960,
+  "Antique Silver Oxidised Cascade Necklace Set": 480,
+  "Silver Floral Pearl Pendant Necklace Set": 480,
 };
 
 for (const [name, prefix, displayExt, modelExt = "png"] of sets) {

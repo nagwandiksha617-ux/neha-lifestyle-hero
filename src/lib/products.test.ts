@@ -59,6 +59,17 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Gold, Black & Pink Beaded Statement Necklace Set",
       "Green & White Pearl Long Necklace Set",
       "Green & Gold Traditional Long Necklace Set",
+      "Golden Green Medallion Necklace Set",
+      "Black Krishna Face Pendant Necklace Set",
+      "Traditional Green Meenakari Gold Necklace Set",
+      "Turquoise Stone Multicolor Geometric Pendant Necklace Set",
+      "Turquoise Stone Navy Blue Floral Statement Necklace Set",
+      "Green Deer Motif Necklace Set",
+      "Multicolor Stone Statement Necklace Set",
+      "Antique Silver Oxidised Floral Necklace Set",
+      "Maroon Thread & Green Stone Oxidised Necklace Set",
+      "Antique Silver Oxidised Cascade Necklace Set",
+      "Silver Floral Pearl Pendant Necklace Set",
     ]);
     expect(products.filter((p) => !names.has(p.name)).every((p) => p.price === undefined)).toBe(true);
   });

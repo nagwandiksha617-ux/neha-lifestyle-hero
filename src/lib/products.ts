@@ -568,6 +568,7 @@ export const products: Product[] = [
   {
     id: "antique-silver-oxidised-floral-necklace-set",
     name: "Antique Silver Oxidised Floral Necklace Set",
+    price: 550,
     category: "Jewellery Sets",
     categorySlug: "ethnic-jewellery",
     image: oxidisedFloralDisplay.url,
@@ -579,6 +580,7 @@ export const products: Product[] = [
   {
     id: "maroon-thread-green-stone-oxidised-necklace-set",
     name: "Maroon Thread & Green Stone Oxidised Necklace Set",
+    price: 960,
     category: "Jewellery Sets",
     categorySlug: "ethnic-jewellery",
     image: maroonThreadOxidisedDisplay.url,
@@ -590,6 +592,7 @@ export const products: Product[] = [
   {
     id: "golden-green-medallion-necklace-set",
     name: "Golden Green Medallion Necklace Set",
+    price: 550,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: goldenGreenMedallionDisplay.url,
@@ -601,6 +604,7 @@ export const products: Product[] = [
   {
     id: "black-krishna-face-pendant-necklace-set",
     name: "Black Krishna Face Pendant Necklace Set",
+    price: 645,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: blackKrishnaDisplay.url,
@@ -612,6 +616,7 @@ export const products: Product[] = [
   {
     id: "antique-silver-oxidised-cascade-necklace-set",
     name: "Antique Silver Oxidised Cascade Necklace Set",
+    price: 480,
     category: "Jewellery Sets",
     categorySlug: "ethnic-jewellery",
     image: oxidisedCascadeDisplay.url,
@@ -623,6 +628,7 @@ export const products: Product[] = [
   {
     id: "silver-floral-pearl-pendant-necklace-set",
     name: "Silver Floral Pearl Pendant Necklace Set",
+    price: 480,
     category: "Jewellery Sets",
     categorySlug: "ethnic-jewellery",
     image: silverFloralPearlDisplay.url,
@@ -667,6 +673,7 @@ export const products: Product[] = [
   {
     id: "traditional-green-meenakari-gold-necklace-set",
     name: "Traditional Green Meenakari Gold Necklace Set",
+    price: 980,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: greenMeenakariDisplay.url,
@@ -699,7 +706,8 @@ export const products: Product[] = [
   },
   {
     id: "multicolor-geometric-pendant-necklace-set",
-    name: "Multicolor Geometric Pendant Necklace Set",
+    name: "Turquoise Stone Multicolor Geometric Pendant Necklace Set",
+    price: 2650,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: multicolorGeometricDisplay.url,
@@ -710,7 +718,8 @@ export const products: Product[] = [
   },
   {
     id: "navy-blue-floral-statement-necklace-set",
-    name: "Navy Blue Floral Statement Necklace Set",
+    name: "Turquoise Stone Navy Blue Floral Statement Necklace Set",
+    price: 2850,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: navyFloralDisplay.url,
@@ -733,6 +742,7 @@ export const products: Product[] = [
   {
     id: "green-deer-motif-necklace-set",
     name: "Green Deer Motif Necklace Set",
+    price: 3140,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: greenDeerDisplay.url,
@@ -744,6 +754,7 @@ export const products: Product[] = [
   {
     id: "multicolor-stone-statement-necklace-set",
     name: "Multicolor Stone Statement Necklace Set",
+    price: 1580,
     category: "Jewellery Sets",
     categorySlug: "jewellery-sets",
     image: multicolorStatementDisplay.url,
