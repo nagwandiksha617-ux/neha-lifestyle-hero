@@ -440,6 +440,7 @@ export const products: Product[] = [
   {
     id: "pink-gold-statement-necklace-set",
     name: "Pink & Gold Statement Necklace Set",
+    price: 3590,
     category: "Jewellery Sets",
     categorySlug: "wedding-occasion-jewellery",
     image: pinkDisplay.url,
@@ -451,6 +452,7 @@ export const products: Product[] = [
   {
     id: "gold-ruby-red-necklace-set",
     name: "Gold & Ruby Red Necklace Set",
+    price: 2750,
     category: "Jewellery Sets",
     categorySlug: "wedding-occasion-jewellery",
     image: rubyDisplay.url,
@@ -462,6 +464,7 @@ export const products: Product[] = [
   {
     id: "pearl-pink-green-ethnic-necklace-set",
     name: "Pearl, Pink & Green Ethnic Necklace Set",
+    price: 3450,
     category: "Jewellery Sets",
     categorySlug: "wedding-occasion-jewellery",
     image: pearlDisplay.url,
@@ -497,6 +500,7 @@ export const products: Product[] = [
   {
     id: "gold-white-pink-kundan-necklace-set",
     name: "Gold, White & Pink Kundan Necklace Set",
+    price: 2750,
     category: "Jewellery Sets",
     categorySlug: "wedding-occasion-jewellery",
     image: kundanDisplay.url,
@@ -664,6 +668,7 @@ export const products: Product[] = [
   {
     id: "multicolor-kundan-stone-pearl-necklace-set",
     name: "Multicolor Kundan Stone Pearl Necklace Set",
+    price: 3750,
     category: "Jewellery Sets",
     categorySlug: "wedding-occasion-jewellery",
     image: multicolorKundanDisplay.url,
@@ -699,6 +704,7 @@ export const products: Product[] = [
   {
     id: "royal-purple-beaded-statement-necklace-set",
     name: "Royal Purple Beaded Statement Necklace Set",
+    price: 3550,
     category: "Jewellery Sets",
     categorySlug: "wedding-occasion-jewellery",
     image: royalPurpleDisplay.url,
@@ -734,6 +740,7 @@ export const products: Product[] = [
   {
     id: "multicolor-gemstone-necklace-set",
     name: "Multicolor Gemstone Necklace Set",
+    price: 3150,
     category: "Jewellery Sets",
     categorySlug: "wedding-occasion-jewellery",
     image: multicolorGemstoneDisplay.url,

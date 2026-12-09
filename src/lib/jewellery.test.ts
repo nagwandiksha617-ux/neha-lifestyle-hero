@@ -129,6 +129,13 @@ test("earrings lists exactly 10 approved products without duplicates", () => {
 });
 
 const confirmedNecklacePrices: Record<string, number> = {
+  "Pink & Gold Statement Necklace Set": 3590,
+  "Gold & Ruby Red Necklace Set": 2750,
+  "Pearl, Pink & Green Ethnic Necklace Set": 3450,
+  "Gold, White & Pink Kundan Necklace Set": 2750,
+  "Multicolor Kundan Stone Pearl Necklace Set": 3750,
+  "Royal Purple Beaded Statement Necklace Set": 3550,
+  "Multicolor Gemstone Necklace Set": 3150,
   "Navy Blue & Silver AD Crystal Necklace Set": 1150,
   "Gold Multi-Layer Ruby Brass Necklace Set": 2840,
   "Green & Pink Peacock Designer Necklace Set": 2840,

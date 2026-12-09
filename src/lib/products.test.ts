@@ -73,6 +73,13 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Antique Silver Elephant Motif Necklace Set",
       "Antique Silver Gold Coin Pendant Necklace Set",
       "Green Stone Butterfly Pendant Necklace Set",
+      "Pink & Gold Statement Necklace Set",
+      "Gold & Ruby Red Necklace Set",
+      "Pearl, Pink & Green Ethnic Necklace Set",
+      "Gold, White & Pink Kundan Necklace Set",
+      "Multicolor Kundan Stone Pearl Necklace Set",
+      "Royal Purple Beaded Statement Necklace Set",
+      "Multicolor Gemstone Necklace Set",
     ]);
     expect(products.filter((p) => !names.has(p.name)).every((p) => p.price === undefined)).toBe(true);
   });

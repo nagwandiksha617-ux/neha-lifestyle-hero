@@ -4,6 +4,13 @@ import { products } from "./products";
 import { productPhotos } from "./product-card-photos";
 
 const confirmedCardPrices: Record<string, string> = {
+  "pink-gold-statement-necklace-set": "₹3,590",
+  "gold-ruby-red-necklace-set": "₹2,750",
+  "pearl-pink-green-ethnic-necklace-set": "₹3,450",
+  "gold-white-pink-kundan-necklace-set": "₹2,750",
+  "multicolor-kundan-stone-pearl-necklace-set": "₹3,750",
+  "royal-purple-beaded-statement-necklace-set": "₹3,550",
+  "multicolor-gemstone-necklace-set": "₹3,150",
   "blue-stone-oxidised-silver-jhumka-earrings": "₹480",
   "antique-silver-gold-tone-chain-jhumka-earrings": "₹780",
   "ruby-red-oxidised-silver-long-jhumka-earrings": "₹650",
@@ -91,7 +98,7 @@ describe("Jewellery CategoryPage data", () => {
       if (!product) throw new Error(`Missing product ${id}`);
       expect(product.name).toBe(name);
       expect(product.categorySlug).toBe(id === "multicolor-gemstone-necklace-set" ? "wedding-occasion-jewellery" : "jewellery-sets");
-      expect(product.price).toBe(id === "green-deer-motif-necklace-set" ? 3140 : id === "multicolor-stone-statement-necklace-set" ? 1580 : undefined);
+      expect(product.price).toBe(id === "green-deer-motif-necklace-set" ? 3140 : id === "multicolor-stone-statement-necklace-set" ? 1580 : 3150);
       const files = product.gallery?.map((photo) => photo.src.split("/").pop());
       expect(files).toEqual([displayFile, modelFile]);
       expect(product.image).toBe(product.gallery?.[0]?.src ?? null);

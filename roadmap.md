@@ -41,3 +41,5 @@
 Standing constraints: preserve existing design, product data and galleries exactly; no cart, checkout, payments, COD, or ordering; never make the storage bucket public; never expose the service role key in frontend code; user connects their own external Supabase project (Settings → External Supabase) — do not enable Lovable Cloud.
 
 - [x] Updated only the three confirmed Oxidised necklace prices (Elephant Motif 480, Gold Coin Pendant 480, Green Stone Butterfly 580); names, photos, galleries and categories preserved; 159 tests and desktop/mobile card, Jewellery-page and detail checks passed.
+
+- [x] Updated only seven Wedding & Occasion prices; 166 tests passed; desktop/mobile matching cards, detail pages and both original gallery photos verified; existing weight-600 burgundy price styling and all other catalogue facts preserved.
