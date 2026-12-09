@@ -778,6 +778,7 @@ export const products: Product[] = [
     name: "Traditional Gold Kundan Floral Bracelet Watch",
     category: "Watches",
     categorySlug: "watches",
+    price: 699,
     image: kundanFloralWatchDisplay.url,
     gallery: [
       { src: kundanFloralWatchDisplay.url, alt: "Traditional Gold Kundan Floral Bracelet Watch — product display on white background" },
@@ -789,6 +790,7 @@ export const products: Product[] = [
     name: "Antique Gold Temple Design Bracelet Watch",
     category: "Watches",
     categorySlug: "watches",
+    price: 750,
     image: templeWatchDisplay.url,
     gallery: [
       { src: templeWatchDisplay.url, alt: "Antique Gold Temple Design Bracelet Watch — product display on white background" },
@@ -800,6 +802,7 @@ export const products: Product[] = [
     name: "Royal Ruby Green Stone Gold Bracelet Watch",
     category: "Watches",
     categorySlug: "watches",
+    price: 750,
     image: rubyGreenWatchDisplay.url,
     gallery: [
       { src: rubyGreenWatchDisplay.url, alt: "Royal Ruby Green Stone Gold Bracelet Watch — product display on white background" },

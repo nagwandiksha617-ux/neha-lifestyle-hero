@@ -34,4 +34,4 @@
 - Product sitemap/prerender ids come from a regex over src/lib/products.ts matching both multi-line and inline `{ id: ... }` entries; seo-structured.test.ts guards that every product is in public/sitemap.xml.
 - Blog articles live in src/lib/blog.ts (`blogPosts`, owner-supplied only) at /blog/<slug> with Article + Breadcrumb JSON-LD; categories filter via /blog?category=<slug>, because one data module keeps listing, schema and URLs in sync. Blog is linked from the footer only. Add each new article's URL to PRERENDER_PATHS and public/sitemap.xml.
 
-- Pass confirmed numeric prices through the Party & Clutch adapter, retaining the pending string only for unpriced products, so the unchanged template formats INR and sorts real values correctly.
+- Pass confirmed numeric prices through the Party & Clutch and Watches adapters, retaining the pending string only for unpriced products, so the unchanged template formats INR and sorts real values correctly.

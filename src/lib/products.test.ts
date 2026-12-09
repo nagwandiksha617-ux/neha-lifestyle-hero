@@ -80,6 +80,9 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Multicolor Kundan Stone Pearl Necklace Set",
       "Royal Purple Beaded Statement Necklace Set",
       "Multicolor Gemstone Necklace Set",
+      "Traditional Gold Kundan Floral Bracelet Watch",
+      "Antique Gold Temple Design Bracelet Watch",
+      "Royal Ruby Green Stone Gold Bracelet Watch",
     ]);
     expect(products.filter((p) => !names.has(p.name)).every((p) => p.price === undefined)).toBe(true);
   });

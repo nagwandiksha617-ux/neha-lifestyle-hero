@@ -18,7 +18,7 @@ export function watchCategorySections(catalogue: Product[] = products): WatchSec
           return {
             id: product.id,
             name: product.name,
-            price: "Price to be updated",
+            price: product.price ?? "Price to be updated",
             href: `/product/${encodeURIComponent(product.id)}`,
             images,
             image: images[0] ?? null,
