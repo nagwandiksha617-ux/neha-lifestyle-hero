@@ -4,6 +4,8 @@ import { products } from "./products";
 import { productPhotos } from "./product-card-photos";
 
 const confirmedCardPrices: Record<string, string> = {
+  "brass-peacock-motif-stone-cuff-bracelet": "₹640",
+  "brass-multicolor-kundan-style-cuff-bracelet": "₹750",
   "pink-gold-statement-necklace-set": "₹3,590",
   "gold-ruby-red-necklace-set": "₹2,750",
   "pearl-pink-green-ethnic-necklace-set": "₹3,450",
@@ -46,9 +48,9 @@ const confirmedCardPrices: Record<string, string> = {
 };
 
 describe("Jewellery CategoryPage data", () => {
-  test("keeps all five sections in the requested order, without Bracelets", () => {
+  test("keeps existing sections in order with the separate Brass category", () => {
     const sections = jewelleryCategorySections();
-    expect(sections.map((section) => section.id)).toEqual(["earrings", "necklace-sets", "ethnic", "wedding"]);
+    expect(sections.map((section) => section.id)).toEqual(["earrings", "necklace-sets", "brass-bracelets-kadas", "ethnic", "wedding"]);
     expect(sections.find((section) => section.id === "bracelets")).toBeUndefined();
   });
 
@@ -63,7 +65,7 @@ describe("Jewellery CategoryPage data", () => {
 
   test("uses existing sub-category assignments without reassigning other products", () => {
     const sections = jewelleryCategorySections();
-    const slugs = ["earrings", "jewellery-sets", "ethnic-jewellery", "wedding-occasion-jewellery"];
+    const slugs = ["earrings", "jewellery-sets", "brass-bracelets-kadas", "ethnic-jewellery", "wedding-occasion-jewellery"];
     sections.forEach((section, index) => {
       const sourceIds = products.filter((product) => product.categorySlug === slugs[index]).map((product) => product.id);
       const cardIds = section.products.map((product) => product.id);
@@ -74,7 +76,7 @@ describe("Jewellery CategoryPage data", () => {
 
   test("passes every original photo, model-first, and existing product detail URLs", () => {
     const cards = jewelleryCategorySections().flatMap((section) => section.products);
-    expect(cards.length).toBe(39);
+    expect(cards.length).toBe(41);
     for (const card of cards) {
       const product = products.find((item) => item.id === card.id);
       if (!product) throw new Error(`Missing original product ${card.id}`);

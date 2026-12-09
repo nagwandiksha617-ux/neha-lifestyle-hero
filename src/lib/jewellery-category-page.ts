@@ -10,6 +10,7 @@ export type JewellerySection = Omit<CatSection, "products"> & { products: Jewell
 const groups = [
   { id: "earrings", title: "Earrings", slug: "earrings", description: "Explore jhumkas and statement earrings for every occasion." },
   { id: "necklace-sets", title: "Necklace Sets", slug: "jewellery-sets", description: "Discover necklace sets paired with their matching earrings." },
+  { id: "brass-bracelets-kadas", title: "Brass Bracelets & Kadas", slug: "brass-bracelets-kadas", description: "Explore Brass cuff bracelets at NEHA Lifestyle." },
   { id: "ethnic", title: "Oxidised", slug: "ethnic-jewellery", description: "Discover oxidised jewellery for traditional, festive and everyday looks." },
   { id: "wedding", title: "Wedding & Occasion", slug: "wedding-occasion-jewellery", description: "Explore jewellery for weddings and special occasions." },
 ];

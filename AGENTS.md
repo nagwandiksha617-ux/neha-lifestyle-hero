@@ -35,3 +35,5 @@
 - Blog articles live in src/lib/blog.ts (`blogPosts`, owner-supplied only) at /blog/<slug> with Article + Breadcrumb JSON-LD; categories filter via /blog?category=<slug>, because one data module keeps listing, schema and URLs in sync. Blog is linked from the footer only. Add each new article's URL to PRERENDER_PATHS and public/sitemap.xml.
 
 - Pass confirmed numeric prices through the Party & Clutch and Watches adapters, retaining the pending string only for unpriced products, so the unchanged template formats INR and sorts real values correctly.
+
+- Keep Brass cuff bracelets in their own jewellery subcategory and reuse the existing model-first gallery and category adapters, so Watches and existing merchandise remain independent.

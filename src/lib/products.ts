@@ -2,6 +2,10 @@
 // To add a product: append an entry with its `categorySlug` (see src/lib/categories.ts)
 // and its uploaded photo. It then appears automatically on that category's page
 // when the category's listing is enabled below. Leave `image` null until a real photo exists.
+import peacockCuffModel from "@/assets/brass-bracelets/peacock-model.png.asset.json";
+import peacockCuffDisplay from "@/assets/brass-bracelets/peacock-display.webp.asset.json";
+import multicolorCuffModel from "@/assets/brass-bracelets/multicolor-model.png.asset.json";
+import multicolorCuffDisplay from "@/assets/brass-bracelets/multicolor-display.webp.asset.json";
 import gold1 from "@/assets/elegant-waist-clutch/gold-1-front.jpg";
 import gold2 from "@/assets/elegant-waist-clutch/gold-2-open.jpg";
 import gold3 from "@/assets/elegant-waist-clutch/gold-3-worn.png";
@@ -955,10 +959,36 @@ export const products: Product[] = [
       { src: goldRoundHandlePaisley.url, alt: "Gold Embellished Round Handle Clutch — golden paisley front and side product photo" },
     ],
   },
+  {
+    id: "brass-peacock-motif-stone-cuff-bracelet",
+    name: "Brass Peacock Motif Stone Cuff Bracelet",
+    category: "Brass Bracelets & Kadas",
+    categorySlug: "brass-bracelets-kadas",
+    price: 640,
+    material: "Brass",
+    image: peacockCuffModel.url,
+    gallery: [
+      { src: peacockCuffModel.url, alt: "Model wearing Brass Peacock Motif Stone Cuff Bracelet" },
+      { src: peacockCuffDisplay.url, alt: "Brass Peacock Motif Stone Cuff Bracelet — product-only photo" },
+    ],
+  },
+  {
+    id: "brass-multicolor-kundan-style-cuff-bracelet",
+    name: "Brass Multicolor Kundan-Style Cuff Bracelet",
+    category: "Brass Bracelets & Kadas",
+    categorySlug: "brass-bracelets-kadas",
+    price: 750,
+    material: "Brass",
+    image: multicolorCuffModel.url,
+    gallery: [
+      { src: multicolorCuffModel.url, alt: "Model wearing Brass Multicolor Kundan-Style Cuff Bracelet" },
+      { src: multicolorCuffDisplay.url, alt: "Brass Multicolor Kundan-Style Cuff Bracelet — product-only photo" },
+    ],
+  },
 ];
 
 // Category pages that list their products. Others keep their "coming soon" note.
-export const listedCategorySlugs = ["party-clutch-bags", "tote-bags", "handbags", "clutch-bags", "potli-bags", "jewellery-sets", "watches", "earrings", "ethnic-jewellery", "wedding-occasion-jewellery"];
+export const listedCategorySlugs = ["brass-bracelets-kadas", "party-clutch-bags", "tote-bags", "handbags", "clutch-bags", "potli-bags", "jewellery-sets", "watches", "earrings", "ethnic-jewellery", "wedding-occasion-jewellery"];
 
 export const newArrivals = () =>
   products

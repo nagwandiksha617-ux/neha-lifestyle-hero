@@ -26,6 +26,7 @@ const PRERENDER_PATHS = [
   "/category/earrings",
   "/category/jewellery-sets",
   "/category/bracelets",
+  "/category/brass-bracelets-kadas",
   "/category/ethnic-jewellery",
   "/category/wedding-occasion-jewellery",
   "/category/watches",

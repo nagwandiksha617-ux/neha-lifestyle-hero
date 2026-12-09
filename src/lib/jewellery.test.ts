@@ -2,8 +2,8 @@ import { expect, test } from "bun:test";
 import { jewelleryCategories, jewelleryNewArrivals } from "./jewellery";
 import { products, productsForCategoryPage } from "./products";
 
-test("Jewellery has five distinct category pages without reassignment of existing products", () => {
-  expect(jewelleryCategories.map((c) => c.slug)).toEqual(["earrings", "jewellery-sets", "bracelets", "ethnic-jewellery", "wedding-occasion-jewellery"]);
+test("Jewellery has six distinct category pages without reassignment of existing products", () => {
+  expect(jewelleryCategories.map((c) => c.slug)).toEqual(["brass-bracelets-kadas", "earrings", "jewellery-sets", "bracelets", "ethnic-jewellery", "wedding-occasion-jewellery"]);
   expect(products.filter((p) => p.categorySlug === "jewellery").map((p) => p.id)).toEqual([]);
   expect(products.filter((p) => p.categorySlug === "bracelets")).toEqual([]);
 });

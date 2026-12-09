@@ -8,7 +8,10 @@ import earringsPhoto from "@/assets/jewellery-categories/earrings-peacock-jhumke
 import ethnicPhoto from "@/assets/jewellery-categories/ethnic-silver-red-earrings.jpg.asset.json";
 import weddingPhoto from "@/assets/jewellery-categories/wedding-necklace-set.png.asset.json";
 
+import peacockCuffModel from "@/assets/brass-bracelets/peacock-model.png.asset.json";
+
 const categoryPhotos: Record<string, string> = {
+  "Brass Bracelets & Kadas": peacockCuffModel.url,
   Earrings: earringsPhoto.url,
   Oxidised: ethnicPhoto.url,
   "Wedding & Occasion": weddingPhoto.url,

@@ -45,7 +45,7 @@ test("both Earrings displays use the same order without duplicates or any produc
 });
 
 test("leaves every other jewellery section in its original order", () => {
-  const slugs: Record<string, string> = { "necklace-sets": "jewellery-sets", ethnic: "ethnic-jewellery", wedding: "wedding-occasion-jewellery" };
+  const slugs: Record<string, string> = { "necklace-sets": "jewellery-sets", "brass-bracelets-kadas": "brass-bracelets-kadas", ethnic: "ethnic-jewellery", wedding: "wedding-occasion-jewellery" };
   for (const section of jewelleryCategorySections().filter((s) => s.id !== "earrings")) {
     expect(section.products.map((p) => p.id)).toEqual(products.filter((p) => p.categorySlug === slugs[section.id]).map((p) => p.id));
   }

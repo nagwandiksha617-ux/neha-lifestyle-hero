@@ -80,6 +80,8 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Multicolor Kundan Stone Pearl Necklace Set",
       "Royal Purple Beaded Statement Necklace Set",
       "Multicolor Gemstone Necklace Set",
+      "Brass Peacock Motif Stone Cuff Bracelet",
+      "Brass Multicolor Kundan-Style Cuff Bracelet",
       "Traditional Gold Kundan Floral Bracelet Watch",
       "Antique Gold Temple Design Bracelet Watch",
       "Royal Ruby Green Stone Gold Bracelet Watch",
