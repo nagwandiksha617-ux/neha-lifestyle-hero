@@ -46,4 +46,4 @@ Standing constraints: preserve existing design, product data and galleries exact
 
 - [x] Updated only the three confirmed Bracelet Watch prices (Kundan Floral 699, Temple Design 750, Royal Ruby Green 750); names, photos, galleries and the Watches category preserved; 168 tests and desktop/mobile card and detail checks passed.
 
-- [ ] Add the two Brass cuff bracelets with matched uploaded model/display galleries and their Jewellery subcategory; preserve every existing product.
+- [x] Added the two Brass cuff bracelets at ₹640 and ₹750 with matched model-first uploaded galleries and the Brass Bracelets & Kadas Jewellery subcategory; 171 tests and desktop/mobile navigation, gallery and loaded card-photo checks passed; existing products preserved.
