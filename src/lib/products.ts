@@ -166,6 +166,13 @@ const bbs2 = bbs2Asset.url;
 const sbc1 = sbc1Asset.url;
 const sbc2 = sbc2Asset.url;
 
+import elephantBeadedRedModel from "@/assets/elephant-beaded-set/red-model.webp.asset.json";
+import elephantBeadedRedDisplay from "@/assets/elephant-beaded-set/red-display.webp.asset.json";
+import elephantBeadedGreenDisplay from "@/assets/elephant-beaded-set/green-display.webp.asset.json";
+import elephantBeadedRoyalBlueDisplay from "@/assets/elephant-beaded-set/royal-blue-display.webp.asset.json";
+import elephantBeadedPinkDisplay from "@/assets/elephant-beaded-set/pink-display.webp.asset.json";
+import elephantBeadedYellowDisplay from "@/assets/elephant-beaded-set/yellow-display.webp.asset.json";
+import elephantBeadedLightPinkDisplay from "@/assets/elephant-beaded-set/light-pink-display.webp.asset.json";
 export type ProductPhoto = { src: string; alt: string };
 
 export type ProductColourVariant = { id: string; label: string; photoIndexes: number[] };
@@ -775,6 +782,33 @@ export const products: Product[] = [
     gallery: [
       { src: multicolorStatementDisplay.url, alt: "Multicolor Stone Statement Necklace Set — product display on white background" },
       { src: multicolorStatementModel.url, alt: "Multicolor Stone Statement Necklace Set — styled on a person" },
+    ],
+  },
+  {
+    id: "brass-kundan-elephant-motif-beaded-necklace-set",
+    name: "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings",
+    price: 2940,
+    category: "Jewellery Sets",
+    categorySlug: "jewellery-sets",
+    material: "Brass with Kundan-style stone detailing",
+    image: elephantBeadedRedModel.url,
+    photoOrder: "product-first",
+    gallery: [
+      { src: elephantBeadedRedModel.url, alt: "Model wearing the Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings in Red" },
+      { src: elephantBeadedRedDisplay.url, alt: "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings — Red product-only photo" },
+      { src: elephantBeadedGreenDisplay.url, alt: "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings — Green product-only photo" },
+      { src: elephantBeadedRoyalBlueDisplay.url, alt: "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings — Royal Blue product-only photo" },
+      { src: elephantBeadedPinkDisplay.url, alt: "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings — Pink product-only photo" },
+      { src: elephantBeadedYellowDisplay.url, alt: "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings — Yellow product-only photo" },
+      { src: elephantBeadedLightPinkDisplay.url, alt: "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings — Light Pink product-only photo" },
+    ],
+    colourVariants: [
+      { id: "red", label: "Red", photoIndexes: [0, 1] },
+      { id: "green", label: "Green", photoIndexes: [2] },
+      { id: "royal-blue", label: "Royal Blue", photoIndexes: [3] },
+      { id: "pink", label: "Pink", photoIndexes: [4] },
+      { id: "yellow", label: "Yellow", photoIndexes: [5] },
+      { id: "light-pink", label: "Light Pink", photoIndexes: [6] },
     ],
   },
   {
