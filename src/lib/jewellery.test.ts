@@ -61,7 +61,7 @@ const approvedMoves: Record<string, string> = {
   "Multicolor Gemstone Necklace Set": "wedding-occasion-jewellery"
 };
 
-test("jewellery-sets lists exactly 16 approved products without duplicates", () => {
+test("jewellery-sets lists exactly 17 approved products without duplicates", () => {
   const listed = productsForCategoryPage("jewellery-sets");
   expect(listed.map((product) => product.name)).toEqual([
   "Navy Blue & Silver AD Crystal Necklace Set",
@@ -79,9 +79,10 @@ test("jewellery-sets lists exactly 16 approved products without duplicates", () 
   "Turquoise Stone Navy Blue Floral Statement Necklace Set",
   "Green Deer Motif Necklace Set",
   "Multicolor Stone Statement Necklace Set",
-  "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings"
+  "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings",
+  "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings"
 ]);
-  expect(new Set(listed.map((product) => product.id)).size).toBe(16);
+  expect(new Set(listed.map((product) => product.id)).size).toBe(17);
 });
 
 test("ethnic-jewellery lists exactly 7 approved products without duplicates", () => {

@@ -44,6 +44,7 @@ const confirmedCardPrices: Record<string, string> = {
   "silver-floral-pearl-pendant-necklace-set": "₹480",
   "antique-silver-elephant-motif-necklace-set": "₹480",
   "brass-kundan-elephant-motif-beaded-necklace-set": "₹2,940",
+  "multicolour-elephant-pendant-pearl-necklace-set": "₹2,460",
   "antique-silver-gold-coin-pendant-necklace-set": "₹480",
   "green-stone-butterfly-pendant-necklace-set": "₹580",
 };
@@ -77,7 +78,7 @@ describe("Jewellery CategoryPage data", () => {
 
   test("passes every original photo, model-first, and existing product detail URLs", () => {
     const cards = jewelleryCategorySections().flatMap((section) => section.products);
-    expect(cards.length).toBe(42);
+    expect(cards.length).toBe(43);
     for (const card of cards) {
       const product = products.find((item) => item.id === card.id);
       if (!product) throw new Error(`Missing original product ${card.id}`);

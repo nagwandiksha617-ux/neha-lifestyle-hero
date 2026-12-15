@@ -81,6 +81,7 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Royal Purple Beaded Statement Necklace Set",
       "Multicolor Gemstone Necklace Set",
       "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings",
+      "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings",
       "Brass Peacock Motif Stone Cuff Bracelet",
       "Brass Multicolor Kundan-Style Cuff Bracelet",
       "Traditional Gold Kundan Floral Bracelet Watch",
@@ -310,8 +311,8 @@ for (const [id, name] of [
   });
 }
 
-test("all 39 owned jewellery products follow the approved category totals", () => {
-  expect(products.filter((product) => product.categorySlug === "jewellery-sets")).toHaveLength(16);
+test("owned jewellery products follow the approved category totals including the two single-listing elephant sets", () => {
+  expect(products.filter((product) => product.categorySlug === "jewellery-sets")).toHaveLength(17);
   expect(products.filter((product) => product.categorySlug === "earrings")).toHaveLength(10);
   expect(products.filter((product) => product.categorySlug === "ethnic-jewellery")).toHaveLength(7);
   expect(products.filter((product) => product.categorySlug === "wedding-occasion-jewellery")).toHaveLength(7);

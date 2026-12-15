@@ -173,6 +173,12 @@ import elephantBeadedRoyalBlueDisplay from "@/assets/elephant-beaded-set/royal-b
 import elephantBeadedPinkDisplay from "@/assets/elephant-beaded-set/pink-display.webp.asset.json";
 import elephantBeadedYellowDisplay from "@/assets/elephant-beaded-set/yellow-display.webp.asset.json";
 import elephantBeadedLightPinkDisplay from "@/assets/elephant-beaded-set/light-pink-display.webp.asset.json";
+import elephantPearlModel from "@/assets/elephant-pearl-set/model.webp.asset.json";
+import elephantPearlPink from "@/assets/elephant-pearl-set/pink.webp.asset.json";
+import elephantPearlLightPink from "@/assets/elephant-pearl-set/light-pink.webp.asset.json";
+import elephantPearlWhiteGold from "@/assets/elephant-pearl-set/white-gold.webp.asset.json";
+import elephantPearlGreen from "@/assets/elephant-pearl-set/green.webp.asset.json";
+import elephantPearlRedPink from "@/assets/elephant-pearl-set/red-pink.webp.asset.json";
 export type ProductPhoto = { src: string; alt: string };
 
 export type ProductColourVariant = { id: string; label: string; photoIndexes: number[] };
@@ -809,6 +815,29 @@ export const products: Product[] = [
       { id: "pink", label: "Pink", photoIndexes: [4] },
       { id: "yellow", label: "Yellow", photoIndexes: [5] },
       { id: "light-pink", label: "Light Pink", photoIndexes: [6] },
+    ],
+  },
+  {
+    id: "multicolour-elephant-pendant-pearl-necklace-set",
+    name: "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings",
+    price: 2460,
+    category: "Jewellery Sets",
+    categorySlug: "jewellery-sets",
+    image: elephantPearlModel.url,
+    gallery: [
+      { src: elephantPearlModel.url, alt: "Model wearing the Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings in Pink" },
+      { src: elephantPearlPink.url, alt: "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings — Pink product photo" },
+      { src: elephantPearlLightPink.url, alt: "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings — Light Pink product photo" },
+      { src: elephantPearlWhiteGold.url, alt: "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings — White / Gold product photo" },
+      { src: elephantPearlGreen.url, alt: "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings — Green product photo" },
+      { src: elephantPearlRedPink.url, alt: "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings — Red / Pink product photo" },
+    ],
+    colourVariants: [
+      { id: "pink", label: "Pink", photoIndexes: [1] },
+      { id: "light-pink", label: "Light Pink", photoIndexes: [2] },
+      { id: "white-gold", label: "White / Gold", photoIndexes: [3] },
+      { id: "green", label: "Green", photoIndexes: [4] },
+      { id: "red-pink", label: "Red / Pink", photoIndexes: [5] },
     ],
   },
   {
