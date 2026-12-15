@@ -7,7 +7,7 @@ import { productPrice } from "./product-price";
 import { jewelleryCategorySections } from "./jewellery-category-page";
 
 const id = "multicolour-elephant-pendant-pearl-necklace-set";
-const name = "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings";
+const name = "Brass Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings";
 const product = products.find((p) => p.id === id)!;
 const colours = ["Pink", "Light Pink", "White / Gold", "Green", "Red / Pink"];
 const files = ["pink", "light-pink", "white-gold", "green", "red-pink"];
@@ -16,7 +16,7 @@ test("one pearl elephant listing in Necklace Sets at the confirmed ₹2,460", ()
   expect(products.filter((p) => p.name === name)).toHaveLength(1);
   expect(product.categorySlug).toBe("jewellery-sets");
   expect(productPrice(product)).toBe("₹2,460");
-  expect(product.material).toBeUndefined();
+  expect(product.material).toBe("Brass");
   expect(productsForCategoryPage("jewellery-sets").filter((p) => p.id === id)).toHaveLength(1);
   const cards = jewelleryCategorySections().flatMap((s) => s.products).filter((p) => p.id === id);
   expect(cards).toHaveLength(1);

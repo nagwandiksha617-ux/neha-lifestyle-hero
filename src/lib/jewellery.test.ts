@@ -80,7 +80,7 @@ test("jewellery-sets lists exactly 17 approved products without duplicates", () 
   "Green Deer Motif Necklace Set",
   "Multicolor Stone Statement Necklace Set",
   "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings",
-  "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings"
+  "Brass Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings"
 ]);
   expect(new Set(listed.map((product) => product.id)).size).toBe(17);
 });

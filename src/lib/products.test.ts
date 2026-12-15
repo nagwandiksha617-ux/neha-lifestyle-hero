@@ -81,7 +81,7 @@ describe("Confirmed Tote and Handbag prices", () => {
       "Royal Purple Beaded Statement Necklace Set",
       "Multicolor Gemstone Necklace Set",
       "Brass Kundan Elephant Motif Multi-Strand Beaded Necklace Set with Matching Earrings",
-      "Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings",
+      "Brass Multicolour Elephant Pendant Pearl Necklace Set with Matching Earrings",
       "Brass Peacock Motif Stone Cuff Bracelet",
       "Brass Multicolor Kundan-Style Cuff Bracelet",
       "Traditional Gold Kundan Floral Bracelet Watch",
