@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, MessageCircle, Facebook, Heart, Instagram, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { ArrowUpRight, MapPin, Facebook, Heart, Instagram, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { categories } from "@/lib/categories";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 // Header action icons use the Luxury Premium Bold Outline set: Search, Heart, User, ShoppingBag.
 // The previously uploaded pink icon artwork is no longer rendered in the header.
@@ -161,7 +162,7 @@ export function SiteFooter() {
         </div>
       </footer>
       <InformationDialog topic={topic} close={() => setTopic(null)} />
-      <Button asChild title="Chat on WhatsApp" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-50 h-14 w-14 rounded-full bg-wine p-0 text-wine-foreground shadow-lg ring-2 ring-gold/50 hover:bg-wine/90 [&_svg]:size-6"><a href="https://wa.me/919664366547" target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /></a></Button>
+      <Button asChild title="Chat on WhatsApp" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-50 h-14 w-14 rounded-full bg-[#25D366] p-0 text-white shadow-lg hover:bg-[#1ebe5b] [&_svg]:size-8"><a href="https://wa.me/919664366547" target="_blank" rel="noreferrer"><WhatsAppIcon aria-hidden="true" /></a></Button>
     </>
   );
 }
