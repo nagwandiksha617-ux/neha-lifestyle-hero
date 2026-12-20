@@ -24,7 +24,6 @@ const SEND_ERROR = "Could not send your message. Please try again.";
 
 const WHATSAPP_URL = "https://wa.me/919664366547";
 const EMAIL = "Er.neha17071993@gmail.com";
-const PHONE_DISPLAY = "9664366547";
 const PHONE_TEL = "tel:+919664366547";
 const INSTAGRAM_URL = "https://www.instagram.com/nehalifestyle_93/";
 
@@ -55,7 +54,7 @@ const contactCards = [
   {
     icon: MessageCircle,
     title: "WhatsApp",
-    detail: PHONE_DISPLAY,
+    detail: "",
     action: { label: "Chat With Us", href: WHATSAPP_URL },
   },
   {
@@ -67,7 +66,7 @@ const contactCards = [
   {
     icon: Phone,
     title: "Phone",
-    detail: PHONE_DISPLAY,
+    detail: "",
     action: { label: "Call Now", href: PHONE_TEL },
   },
   {
@@ -191,7 +190,7 @@ function ContactPage() {
                   <h2 className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-gold">
                     {title}
                   </h2>
-                  <p className="mt-1 truncate text-sm font-medium text-foreground">{detail}</p>
+                  {detail && <p className="mt-1 truncate text-sm font-medium text-foreground">{detail}</p>}
                 </div>
                 <a
                   href={action.href}
