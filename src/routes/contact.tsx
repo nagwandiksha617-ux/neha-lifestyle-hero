@@ -1,7 +1,5 @@
 import { pageSeo } from "@/lib/seo";
 import { useState, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import { submitContactLead } from "@/lib/contact-leads.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import {
@@ -18,6 +16,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { CollectionBreadcrumb } from "@/components/CollectionBreadcrumb";
 import { InformationDialog } from "@/components/SiteChrome";
+
+// Enquiries are saved to the "Leads" Google Sheet through this Google Apps Script web app.
+const LEADS_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbx4Ng2TFIoKx9bq6YImVlZ9T2e8S0GNoJL2uLsCIodg4unJ1dMxaeez_AUhkGy2iQ0goA/exec";
+const SEND_ERROR = "Could not send your message. Please try again.";
 
 const WHATSAPP_URL = "https://wa.me/919664366547";
 const EMAIL = "Er.neha17071993@gmail.com";
@@ -114,7 +117,6 @@ function ContactPage() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const saveLead = useServerFn(submitContactLead);
 
   function update(field: keyof MessageForm, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -126,6 +128,8 @@ function ContactPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting) return;
+    // Hidden spam-trap field: real visitors never fill it in.
+    const website = String(new FormData(event.currentTarget).get("website") ?? "");
     const result = messageSchema.safeParse(form);
     if (!result.success) {
       const next: FormErrors = {};
@@ -141,15 +145,21 @@ function ContactPage() {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const res = await saveLead({ data: { ...result.data, phone: result.data.phone ?? "" } });
-      if (res.ok) {
+      const res = await fetch(LEADS_ENDPOINT, {
+        method: "POST",
+        // text/plain keeps this a "simple" request, so the browser sends no CORS preflight to Google.
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...result.data, phone: result.data.phone ?? "", website }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (data.ok) {
         setSent(true);
         setForm({ name: "", email: "", phone: "", subject: "Product Enquiry", message: "" });
       } else {
-        setSubmitError(res.error);
+        setSubmitError(data.error || SEND_ERROR);
       }
     } catch {
-      setSubmitError("Message save nahi ho paya. Kripya dobara try karein.");
+      setSubmitError(SEND_ERROR);
     } finally {
       setSubmitting(false);
     }
@@ -203,6 +213,14 @@ function ContactPage() {
               aria-label="Send us a message"
             >
               <h2 className="font-display text-2xl font-normal text-wine">Send Us a Message</h2>
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70">
@@ -286,7 +304,7 @@ function ContactPage() {
               </Button>
               {sent && (
                 <p className="mt-3 text-center text-xs text-foreground/70">
-                  Thank you! Aapka message mil gaya hai — hum jald hi aapse contact karenge.
+                  Thank you! Your message has been received. We will get back to you soon.
                 </p>
               )}
               {submitError && (
