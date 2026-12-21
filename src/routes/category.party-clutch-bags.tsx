@@ -1,4 +1,5 @@
 import { pageSeo } from "@/lib/seo";
+import { categorySeoFor } from "@/lib/category-seo";
 import { useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
@@ -8,7 +9,7 @@ import { partyClutchCategorySections, partyClutchHeroImage, partyClutchHeroAlt }
 const description = "Potlis, clutches and waist clutches for weddings, sangeets and festive evenings.";
 
 export const Route = createFileRoute("/category/party-clutch-bags")({
-  head: () => pageSeo({ path: "/category/party-clutch-bags", title: "Party & Clutch Bags — NEHA Lifestyle", description }),
+  head: () => pageSeo({ path: "/category/party-clutch-bags", ...categorySeoFor("party-clutch-bags", "Party & Clutch Bags — NEHA Lifestyle", description) }),
   component: PartyClutchBagsPage,
 });
 

@@ -1,4 +1,5 @@
 import { pageSeo } from "@/lib/seo";
+import { categorySeoFor } from "@/lib/category-seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { bagCategories, findCategory } from "@/lib/categories";
 import { productsForCategoryPage } from "@/lib/products";
@@ -18,7 +19,10 @@ export const Route = createFileRoute("/category/$slug")({
     const name = loaderData?.category.name ?? "Category";
     const desc = loaderData?.category.description ?? "Shop NEHA Lifestyle.";
     const slug = loaderData?.category.slug;
-    const seo = pageSeo({ path: slug ? `/category/${slug}` : "/", title: `${name} — NEHA Lifestyle`, description: desc });
+    const seo = pageSeo({
+      path: slug ? `/category/${slug}` : "/",
+      ...categorySeoFor(slug, `${name} — NEHA Lifestyle`, desc),
+    });
     return slug ? seo : { meta: [...seo.meta.filter((m) => !("property" in m && m.property === "og:url")), { name: "robots", content: "noindex" }] };
   },
   notFoundComponent: () => (

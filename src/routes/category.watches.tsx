@@ -1,4 +1,5 @@
 import { pageSeo } from "@/lib/seo";
+import { categorySeoFor } from "@/lib/category-seo";
 import { useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
@@ -8,7 +9,7 @@ import { watchCategorySections, watchHeroImage, watchHeroAlt } from "@/lib/watch
 const description = "Bracelet watches with traditional kundan and stone work.";
 
 export const Route = createFileRoute("/category/watches")({
-  head: () => pageSeo({ path: "/category/watches", title: "Watches — NEHA Lifestyle", description }),
+  head: () => pageSeo({ path: "/category/watches", ...categorySeoFor("watches", "Watches — NEHA Lifestyle", description) }),
   component: WatchesPage,
 });
 

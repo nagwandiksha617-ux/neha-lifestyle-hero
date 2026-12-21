@@ -1,4 +1,5 @@
 import { pageSeo } from "@/lib/seo";
+import { categorySeoFor } from "@/lib/category-seo";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
@@ -20,7 +21,7 @@ const categoryPhotos: Record<string, string> = {
 const description = "Handcrafted jewellery inspired by the Pink City, made to make you shine.";
 
 export const Route = createFileRoute("/category/jewellery")({
-  head: () => pageSeo({ path: "/category/jewellery", title: "Jewellery Collections — NEHA Lifestyle", description, image: jewelleryHeroImage }),
+  head: () => pageSeo({ path: "/category/jewellery", ...categorySeoFor("jewellery", "Jewellery Collections — NEHA Lifestyle", description), image: jewelleryHeroImage }),
   component: JewelleryPage,
 });
 
