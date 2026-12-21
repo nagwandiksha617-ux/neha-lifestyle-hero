@@ -34,6 +34,6 @@ test("watch breadcrumb follows Home > Watches > product", () => {
 
 test("organization uses only confirmed details", () => {
   const o = organizationJsonLd();
-  expect(o.telephone).toBe("+91-9664366547");
+  expect("telephone" in o).toBe(false); // phone number is intentionally not published
   expect(o.sameAs).toEqual(["https://www.instagram.com/nehalifestyle_93/"]);
 });

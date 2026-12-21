@@ -43,7 +43,6 @@ export function organizationJsonLd() {
     name: "NEHA Lifestyle",
     url: absoluteUrl("/"),
     email: "Er.neha17071993@gmail.com",
-    telephone: "+91-9664366547",
     address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" },
     sameAs: ["https://www.instagram.com/nehalifestyle_93/"],
   };
