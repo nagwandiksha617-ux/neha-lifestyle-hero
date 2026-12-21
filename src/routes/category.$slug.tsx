@@ -25,7 +25,7 @@ export const Route = createFileRoute("/category/$slug")({
     <main className="grid min-h-screen place-items-center bg-background px-6 text-center">
       <div>
         <h1 className="font-display text-4xl text-foreground">Category not found</h1>
-        <Link to="/" className="mt-6 inline-block text-xs uppercase tracking-[0.2em] text-wine">
+        <Link to="/" title="NEHA Lifestyle home" className="mt-6 inline-block text-xs uppercase tracking-[0.2em] text-wine">
           ← Back to home
         </Link>
       </div>
@@ -50,14 +50,14 @@ function CategoryPage() {
         {category.slug === "bags" && (
           <nav aria-label="Bag categories" className="mt-8 flex flex-wrap justify-center gap-3">
             {bagCategories.map((c) => (
-              <Link key={c.slug} to="/category/$slug" params={{ slug: c.slug }} className="inline-flex min-h-11 items-center border border-gold/40 px-5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-wine transition-colors hover:bg-wine/5 hover:text-rose">
+              <Link key={c.slug} to="/category/$slug" params={{ slug: c.slug }} title={`Shop ${c.name}`} className="inline-flex min-h-11 items-center border border-gold/40 px-5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-wine transition-colors hover:bg-wine/5 hover:text-rose">
                 {c.name}
               </Link>
             ))}
           </nav>
         )}
         {listed.length === 0 && category.slug !== "bags" && <p className="mt-8 text-sm text-foreground/60">Our collection is coming soon.</p>}
-        <Link to="/" className="mt-8 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-wine hover:text-rose">
+        <Link to="/" title="NEHA Lifestyle home" className="mt-8 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-wine hover:text-rose">
           ← Back to home
         </Link>
       </div>

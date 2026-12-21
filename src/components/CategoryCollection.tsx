@@ -33,15 +33,15 @@ export function CategoryCollection({ slug }: { slug: string }) {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:px-12 lg:py-16">
           <div className="text-center lg:text-left">
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground/75 lg:justify-start">
-              <Link to="/" className="hover:text-wine">Home</Link><span aria-hidden="true">/</span>
-              <a href="/#shop-by-category" className="hover:text-wine">Shop</a><span aria-hidden="true">/</span>
+              <Link to="/" title="NEHA Lifestyle home" className="hover:text-wine">Home</Link><span aria-hidden="true">/</span>
+              <a href="/#shop-by-category" title="Shop by category" className="hover:text-wine">Shop</a><span aria-hidden="true">/</span>
               <span aria-current="page" className="font-medium text-wine">{page.crumb}</span>
             </nav>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">{page.eyebrow ?? `NEHA Lifestyle · ${page.label} Collection`}</p>
             <h1 className="mt-4 font-display text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">{page.title} <em className={page.eyebrow ? "text-wine" : "block text-wine"}>{page.accent}</em></h1>
             <p className="mt-5 text-sm text-foreground/75 sm:text-base">{page.tagline}</p>
             <Button asChild className="mt-7 min-h-12 rounded-sm bg-wine px-8 text-xs font-semibold uppercase tracking-[0.2em] text-wine-foreground hover:bg-rose">
-              <a href="#collection-products" onClick={(e) => { e.preventDefault(); go("all"); }}>{page.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+              <a href="#collection-products" title={`${page.cta} – ${page.label}`} onClick={(e) => { e.preventDefault(); go("all"); }}>{page.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             </Button>
           </div>
           {hero && (
@@ -103,7 +103,7 @@ export function CategoryCollection({ slug }: { slug: string }) {
                   <h2 id={`h-${s.slug}`} className="font-display text-3xl text-foreground sm:text-4xl">{s.name}</h2>
                   <p className="mt-1 text-sm text-foreground/70">{s.line}</p>
                 </div>
-                <Link to="/category/$slug" params={{ slug: s.viewAll }} className="inline-flex items-center gap-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-wine hover:text-rose">
+                <Link to="/category/$slug" params={{ slug: s.viewAll }} title={`View all ${s.name}`} aria-label={`View all ${s.name}`} className="inline-flex items-center gap-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-wine hover:text-rose">
                   View all <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>

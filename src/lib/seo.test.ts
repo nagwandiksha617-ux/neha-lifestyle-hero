@@ -8,9 +8,9 @@ describe("seo", () => {
     expect(s.links).toEqual([{ rel: "canonical", href: "https://nehalifestyle.com/category/watches" }]);
     expect(s.meta).toContainEqual({ property: "og:url", content: "https://nehalifestyle.com/category/watches" });
   });
-  test("relative images are not used as share images", () => {
+  test("relative images become absolute share images on the production domain", () => {
     const s = pageSeo({ path: "/", title: "t", description: "d", image: "/assets/x.jpg" });
-    expect(s.meta.some((m) => "property" in m && m.property === "og:image")).toBe(false);
+    expect(s.meta).toContainEqual({ property: "og:image", content: "https://nehalifestyle.com/assets/x.jpg" });
   });
   test("share image URLs resolve relative CDN pointers against the production domain", () => {
     expect(shareImageUrl("/__l5e/assets-v1/abc/hero.webp")).toBe("https://nehalifestyle.com/__l5e/assets-v1/abc/hero.webp");

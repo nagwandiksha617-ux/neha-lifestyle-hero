@@ -15,7 +15,7 @@ export const Route = createFileRoute("/blog/")({
 function PostCard({ post, large = false }: { post: BlogPost; large?: boolean }) {
   return (
     <article className={`group flex flex-col overflow-hidden border border-gold/25 bg-card ${large ? "md:grid md:grid-cols-2" : ""}`}>
-      <Link to="/blog/$slug" params={{ slug: post.slug }} className="block aspect-[4/3] overflow-hidden bg-muted">
+      <Link to="/blog/$slug" params={{ slug: post.slug }} title={`Read: ${post.title}`} aria-label={`Read: ${post.title}`} className="block aspect-[4/3] overflow-hidden bg-muted">
         {post.image ? (
           <img src={post.image.src} alt={post.image.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         ) : (
@@ -29,7 +29,7 @@ function PostCard({ post, large = false }: { post: BlogPost; large?: boolean }) 
         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-gold">{blogCategoryName(post.category)}</p>
         <h3 className={`mt-3 font-display text-wine ${large ? "text-3xl" : "text-2xl"}`}>{post.title}</h3>
         <p className="mt-3 flex-1 text-sm leading-6 text-foreground/75">{post.excerpt}</p>
-        <Link to="/blog/$slug" params={{ slug: post.slug }} className="mt-5 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] text-wine hover:text-rose">Read More <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link to="/blog/$slug" params={{ slug: post.slug }} title={`Read more: ${post.title}`} aria-label={`Read more: ${post.title}`} className="mt-5 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] text-wine hover:text-rose">Read More <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
       </div>
     </article>
   );
@@ -54,9 +54,9 @@ function BlogPage() {
 
       <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12">
         <nav aria-label="Blog categories" className="flex flex-wrap justify-center gap-3">
-          <Link to="/blog" className={`${chip} ${!active ? "border-wine bg-wine text-wine-foreground" : "border-gold/40 text-foreground hover:border-wine hover:text-wine"}`}>All</Link>
+          <Link to="/blog" title="All blog articles" className={`${chip} ${!active ? "border-wine bg-wine text-wine-foreground" : "border-gold/40 text-foreground hover:border-wine hover:text-wine"}`}>All</Link>
           {blogCategories.map((c) => (
-            <Link key={c.slug} to="/blog" search={{ category: c.slug }} className={`${chip} ${active === c.slug ? "border-wine bg-wine text-wine-foreground" : "border-gold/40 text-foreground hover:border-wine hover:text-wine"}`}>{c.name}</Link>
+            <Link key={c.slug} to="/blog" search={{ category: c.slug }} title={`${c.name} articles`} className={`${chip} ${active === c.slug ? "border-wine bg-wine text-wine-foreground" : "border-gold/40 text-foreground hover:border-wine hover:text-wine"}`}>{c.name}</Link>
           ))}
         </nav>
 
@@ -87,7 +87,7 @@ function BlogPage() {
           <h2 id="topics-heading" className="font-display text-3xl text-wine">Explore Topics</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {blogCategories.map((c) => (
-              <Link key={c.slug} to="/blog" search={{ category: c.slug }} className="border border-gold/25 bg-card p-6 transition-colors hover:border-wine">
+              <Link key={c.slug} to="/blog" search={{ category: c.slug }} title={`${c.name} articles`} className="border border-gold/25 bg-card p-6 transition-colors hover:border-wine">
                 <h3 className="font-display text-2xl text-wine">{c.name}</h3>
                 <p className="mt-2 text-sm text-foreground/70">{c.description}</p>
               </Link>

@@ -30,7 +30,7 @@ export const Route = createFileRoute("/blog/$slug")({
   notFoundComponent: () => (
     <main className="px-6 py-24 text-center">
       <h1 className="font-display text-4xl text-wine">Article not found</h1>
-      <Link to="/blog" className="mt-6 inline-block text-sm font-semibold uppercase tracking-[0.16em] text-wine underline-offset-4 hover:underline">Back to Blog</Link>
+      <Link to="/blog" title="NEHA Lifestyle blog" className="mt-6 inline-block text-sm font-semibold uppercase tracking-[0.16em] text-wine underline-offset-4 hover:underline">Back to Blog</Link>
     </main>
   ),
   errorComponent: () => <main className="px-6 py-24 text-center"><p className="text-foreground/70">This article could not be loaded.</p></main>,

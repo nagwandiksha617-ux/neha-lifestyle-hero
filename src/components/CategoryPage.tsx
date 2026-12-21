@@ -79,14 +79,14 @@ function ProductCard({
       </div>
       <p className="mt-3.5 text-center text-[10px] uppercase tracking-[.18em] text-[#7D5F26]">{category}</p>
       <h3 className={`mt-1.5 line-clamp-2 h-[50px] text-center text-xl font-medium leading-tight text-[#2B1D20] ${serif}`}>
-        {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+        {p.href ? <a href={p.href} title={`View ${p.name}`}>{p.name}</a> : p.name}
       </h3>
       <p className="my-2 text-center text-[13px] font-semibold text-[#6B2737]">{priceText(p.price)}</p>
       <div className="flex gap-2">
         <button onClick={() => onAdd?.(p)} className="h-11 flex-1 bg-[#6B2737] text-xs font-semibold tracking-[.14em] text-[#FDF3EC] hover:bg-[#561F2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B2737]">
           Add to Cart
         </button>
-        <a href={wa} target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp" className="flex h-11 w-11 items-center justify-center border border-[#D9B8A8] bg-white">
+        <a href={wa} target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp" title="Enquire on WhatsApp" className="flex h-11 w-11 items-center justify-center border border-[#D9B8A8] bg-white">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B2737" strokeWidth="1.8" aria-hidden="true">
             <path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-5A8 8 0 1 1 21 12z" />
           </svg>
@@ -116,7 +116,7 @@ export function GiftBand({ title, text, href, label = "Enquire on WhatsApp" }: {
         <h2 className={`text-4xl ${serif}`}>{title}</h2>
         <p className="mt-1.5 text-sm">{text}</p>
       </div>
-      <a href={href} className="bg-[#FDF3EC] px-7 py-4 text-xs font-semibold uppercase tracking-[.16em] text-[#6B2737]">{label}</a>
+      <a href={href} title={label} className="bg-[#FDF3EC] px-7 py-4 text-xs font-semibold uppercase tracking-[.16em] text-[#6B2737]">{label}</a>
     </div>
   );
 }
@@ -155,7 +155,7 @@ export default function CategoryPage(props: CategoryPageProps) {
             {headingStart} <i className="text-[#6B2737]">{headingAccent}</i>
           </h1>
           <p className="mb-7 mt-4 text-base text-[#6B5B5E]">{tagline}</p>
-          <a href={ctaHref} className="inline-block bg-[#6B2737] px-9 py-4 text-xs font-semibold uppercase tracking-[.18em] text-[#FDF3EC]">{ctaLabel} →</a>
+          <a href={ctaHref} title={ctaLabel} className="inline-block bg-[#6B2737] px-9 py-4 text-xs font-semibold uppercase tracking-[.18em] text-[#FDF3EC]">{ctaLabel} →</a>
         </div>
         <div className="relative h-[420px] w-[340px] max-w-full overflow-hidden rounded-t-[999px] border border-[#E0C0B0] bg-[#F3DCCF]">
           {heroImage ? <img src={heroImage} alt={heroAlt} className="absolute inset-0 h-full w-full object-cover" /> : <Placeholder text="Hero photo" />}
@@ -211,7 +211,7 @@ export default function CategoryPage(props: CategoryPageProps) {
                 <h2 className={`text-4xl ${serif}`}>{s.title}</h2>
                 {s.description && <p className="mt-1.5 text-sm text-[#6B5B5E]">{s.description}</p>}
               </div>
-              {s.viewAllHref && <a href={s.viewAllHref} className="text-xs font-semibold tracking-[.12em] text-[#6B2737]">View all {s.title} →</a>}
+              {s.viewAllHref && <a href={s.viewAllHref} title={`View all ${s.title}`} className="text-xs font-semibold tracking-[.12em] text-[#6B2737]">View all {s.title} →</a>}
             </div>
             <div className="grid grid-cols-2 gap-4 md:gap-7 lg:grid-cols-4">
               {sorted(s.products).map((p) => (
