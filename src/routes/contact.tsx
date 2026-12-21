@@ -194,7 +194,6 @@ function ContactPage() {
                 </div>
                 <a
                   href={action.href}
-                  title={`${action.label} – ${title}`}
                   target={action.href.startsWith("http") ? "_blank" : undefined}
                   rel={action.href.startsWith("http") ? "noreferrer" : undefined}
                   className="shrink-0 border border-wine/60 px-3 py-2 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-wine transition-colors hover:bg-wine hover:text-wine-foreground"

@@ -35,7 +35,7 @@ export const Route = createFileRoute("/product/$id")({
     <main className="grid min-h-screen place-items-center bg-background px-6 text-center">
       <div>
         <h1 className="font-display text-4xl text-foreground">Product not found</h1>
-        <Link to="/" title="NEHA Lifestyle home" className="mt-6 inline-block text-xs uppercase tracking-[0.2em] text-wine">← Back to home</Link>
+        <Link to="/" className="mt-6 inline-block text-xs uppercase tracking-[0.2em] text-wine">← Back to home</Link>
       </div>
     </main>
   ),

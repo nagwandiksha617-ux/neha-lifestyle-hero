@@ -49,7 +49,7 @@ export function ProductGrid({ products, showNewBadge = false, className = "mt-14
               </div>
               <div className="flex flex-1 flex-col pt-4 text-center">
                 <p className="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-gold">{p.category}</p>
-                <h3 className="mt-2 font-display min-h-[3.5rem] text-xl leading-snug text-foreground sm:text-2xl"><Link to="/product/$id" params={{ id: p.id }} title={`View ${p.name}`} className="hover:text-wine">{p.name}</Link></h3>
+                <h3 className="mt-2 font-display min-h-[3.5rem] text-xl leading-snug text-foreground sm:text-2xl"><Link to="/product/$id" params={{ id: p.id }} className="hover:text-wine">{p.name}</Link></h3>
                 {p.colour && <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-foreground/70">{p.colour}</p>}
                 {p.price !== undefined && <p className="mt-4 text-sm font-semibold text-wine">{productPrice(p)}</p>}
                 <EnquiryButton />

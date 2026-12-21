@@ -58,14 +58,12 @@ function Index() {
           <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-8 sm:gap-4">
             <a
               href="#shop-by-category"
-              title="Shop by category"
               className="inline-flex min-h-12 items-center gap-2 bg-wine px-8 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-wine-foreground shadow-[0_10px_24px_-12px_var(--wine)] ring-1 ring-gold/40 transition-colors hover:bg-rose"
             >
               Shop Now <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#new-arrivals"
-              title="Explore new arrivals"
               className="inline-flex min-h-12 items-center border border-foreground/30 bg-background/60 px-8 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-foreground backdrop-blur-sm transition-colors hover:bg-background"
             >
               Explore Collection
@@ -97,7 +95,6 @@ function Index() {
                 <Link
                   to="/category/$slug"
                   params={{ slug: c.slug }}
-                  title={`Shop ${c.name}`}
                   className="shop-category-card group flex h-full flex-col rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
                   <div className="shop-category-image grid min-h-[400px] grid-rows-[70%_30%] overflow-hidden rounded-t-full bg-card ring-1 ring-gold/40 sm:aspect-[4/5]">

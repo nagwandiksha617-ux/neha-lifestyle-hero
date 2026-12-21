@@ -75,7 +75,7 @@ function ArticleBlock({ block }: { block: BlogBlock }) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-deep">Explore NEHA Lifestyle</p>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
             {block.links.map((link) => (
-              <Link key={link.slug} to="/category/$slug" params={{ slug: link.slug }} title={link.label} className="inline-flex items-center gap-1 text-sm font-semibold text-wine underline-offset-4 hover:underline">
+              <Link key={link.slug} to="/category/$slug" params={{ slug: link.slug }} className="inline-flex items-center gap-1 text-sm font-semibold text-wine underline-offset-4 hover:underline">
                 {link.label}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             ))}
@@ -98,7 +98,7 @@ export function BlogArticleContent({ post }: { post: BlogPost }) {
             <span key={crumb.path} className="flex items-center gap-2">
               {index > 0 && <span aria-hidden="true">/</span>}
               {index < breadcrumbs.length - 1 ? (
-                <Link to={crumb.path === "/" ? "/" : "/blog"} title={crumb.path === "/" ? "NEHA Lifestyle home" : "NEHA Lifestyle blog"} className="hover:text-wine">{crumb.name}</Link>
+                <Link to={crumb.path === "/" ? "/" : "/blog"} className="hover:text-wine">{crumb.name}</Link>
               ) : (
                 <span aria-current="page" className="font-medium text-wine">{crumb.name}</span>
               )}
@@ -143,13 +143,13 @@ export function BlogArticleContent({ post }: { post: BlogPost }) {
                 {sections.map((section, index) => (
                   <li key={section.id} className="flex gap-2">
                     <span className="text-gold-deep">{index + 1}.</span>
-                    <a href={`#${section.id}`} title={`Jump to: ${section.title}`} className="hover:text-wine hover:underline">{section.title}</a>
+                    <a href={`#${section.id}`} className="hover:text-wine hover:underline">{section.title}</a>
                   </li>
                 ))}
                 {faqs && (
                   <li className="flex gap-2">
                     <span className="text-gold-deep">{sections.length + 1}.</span>
-                    <a href="#faqs" title="Jump to: Frequently Asked Questions" className="hover:text-wine hover:underline">Frequently Asked Questions</a>
+                    <a href="#faqs" className="hover:text-wine hover:underline">Frequently Asked Questions</a>
                   </li>
                 )}
               </ol>
