@@ -1,4 +1,4 @@
-import { organizationJsonLd, pageSeo } from "@/lib/seo";
+import { organizationJsonLd, pageSeo, websiteJsonLd } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { categories } from "@/lib/categories";
 import { NewArrivals } from "@/components/NewArrivals";
@@ -18,10 +18,14 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageSeo({
     path: "/",
-    title: "NEHA Lifestyle — Everyday Luxury",
-    description: "Discover premium bags and jewellery crafted to bring elegance to every occasion.",
+    title: "NEHA Lifestyle – Artificial Jewellery & Bags | Jaipur",
+    description: "Shop handcrafted artificial jewellery, potli bags, clutches and handbags from NEHA Lifestyle, Jaipur. Elegant designs for weddings and everyday wear.",
+    image: heroImage,
     }),
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(organizationJsonLd()) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(organizationJsonLd()) },
+      { type: "application/ld+json", children: JSON.stringify(websiteJsonLd()) },
+    ],
   }),
   component: Index,
 });

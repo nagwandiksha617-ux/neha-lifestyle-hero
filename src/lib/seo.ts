@@ -16,7 +16,8 @@ type PageSeo = { path: string; title: string; description: string; type?: string
 /** Self-referencing canonical, Open Graph and Twitter Card tags for one page. */
 export function pageSeo({ path, title, description, type = "website", image }: PageSeo) {
   const url = absoluteUrl(path);
-  const img = image && image.startsWith("https://") ? image : null;
+  // Relative image paths (e.g. /assets/photo.jpg) become absolute, because share cards need full URLs.
+  const img = image && !image.startsWith("data:") ? shareImageUrl(image) : null;
   return {
     meta: [
       { title },
@@ -45,6 +46,17 @@ export function organizationJsonLd() {
     telephone: "+91-9664366547",
     address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" },
     sameAs: ["https://www.instagram.com/nehalifestyle_93/"],
+  };
+}
+
+/** Tells Google the name and address of the website itself. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "NEHA Lifestyle",
+    url: absoluteUrl("/"),
+    inLanguage: "en-IN",
   };
 }
 
