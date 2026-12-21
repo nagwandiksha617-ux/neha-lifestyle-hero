@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { collectionPages, collectionSections, cardPhotos, type SortKey } from "@/lib/category-collections";
 import { BagProductCard } from "@/components/BagProductCard";
-import { InformationDialog } from "@/components/SiteChrome";
+import { useAddToCart } from "@/hooks/use-add-to-cart";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { CatalogueImage } from "@/components/CatalogueImage";
@@ -20,7 +20,7 @@ export function CategoryCollection({ slug }: { slug: string }) {
   const page = collectionPages[slug];
   const [filter, setFilter] = useState("all");
   const [sort, setSort] = useState<SortKey>("best");
-  const [topic, setTopic] = useState<string | null>(null);
+  const addToCart = useAddToCart();
   const sections = useMemo(() => collectionSections(slug, sort), [slug, sort]);
   if (!page) return null;
   const first = sections[0]?.items[0];
@@ -108,7 +108,7 @@ export function CategoryCollection({ slug }: { slug: string }) {
                 </Link>
               </div>
               <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-                {s.items.map((p) => <BagProductCard key={p.id} product={p} label={s.name} onCart={() => setTopic("Cart")} />)}
+                {s.items.map((p) => <BagProductCard key={p.id} product={p} label={s.name} onCart={() => addToCart(p.id)} />)}
               </ul>
             </section>
           ))}
@@ -125,7 +125,6 @@ export function CategoryCollection({ slug }: { slug: string }) {
           ))}
         </ul>
       </section>
-      <InformationDialog topic={topic} close={() => setTopic(null)} />
     </main>
   );
 }

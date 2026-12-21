@@ -4,7 +4,7 @@ import { Heart, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CatalogueImage } from "@/components/CatalogueImage";
 import { EnquiryButton } from "@/components/EnquiryButton";
-import { InformationDialog } from "@/components/SiteChrome";
+import { useAddToCart } from "@/hooks/use-add-to-cart";
 import { ProductGallery } from "@/components/ProductGallery";
 import type { Product } from "@/lib/products";
 import { productCardPhoto, productPhotos } from "@/lib/product-card-photos";
@@ -12,7 +12,7 @@ import { productPrice } from "@/lib/product-price";
 
 export function ProductGrid({ products, showNewBadge = false, className = "mt-14" }: { products: Product[]; showNewBadge?: boolean; className?: string }) {
   const [wishlist, setWishlist] = useState<Set<string>>(new Set());
-  const [topic, setTopic] = useState<string | null>(null);
+  const addToCart = useAddToCart();
   const toggle = (id: string) =>
     setWishlist((prev) => {
       const next = new Set(prev);
@@ -55,7 +55,7 @@ export function ProductGrid({ products, showNewBadge = false, className = "mt-14
                 <EnquiryButton productName={p.name} />
                 <Button
                   type="button"
-                  onClick={() => setTopic("Cart")}
+                  onClick={() => addToCart(p.id)}
                   className="mx-auto mt-4 inline-flex min-h-11 w-full max-w-60 items-center justify-center gap-2 bg-wine px-4 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-wine-foreground ring-1 ring-gold/40 transition-colors hover:bg-rose sm:text-[0.68rem]"
                 >
                   <ShoppingBag className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Add to Cart
@@ -65,7 +65,6 @@ export function ProductGrid({ products, showNewBadge = false, className = "mt-14
           );
         })}
       </ul>
-      <InformationDialog topic={topic} close={() => setTopic(null)} />
     </>
   );
 }

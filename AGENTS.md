@@ -37,3 +37,5 @@
 - Pass confirmed numeric prices through the Party & Clutch and Watches adapters, retaining the pending string only for unpriced products, so the unchanged template formats INR and sorts real values correctly.
 
 - Keep Brass cuff bracelets in their own jewellery subcategory and reuse the existing model-first gallery and category adapters, so Watches and existing merchandise remain independent.
+
+- Cart rows hold only product id, colour id and quantity in browser storage (src/lib/cart*.ts) and every Add to Cart goes through useAddToCart(); names, photos and prices are always resolved from the catalogue, and src/lib/order.ts confirms an order only after the Leads sheet endpoint reports ok, because totals and confirmations must never come from untrusted or unsaved data.

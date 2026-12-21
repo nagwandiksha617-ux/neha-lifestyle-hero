@@ -16,10 +16,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { CollectionBreadcrumb } from "@/components/CollectionBreadcrumb";
 import { InformationDialog } from "@/components/SiteChrome";
+import { LEADS_ENDPOINT } from "@/lib/leads-endpoint";
 
-// Enquiries are saved to the "Leads" Google Sheet through this Google Apps Script web app.
-const LEADS_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbx4Ng2TFIoKx9bq6YImVlZ9T2e8S0GNoJL2uLsCIodg4unJ1dMxaeez_AUhkGy2iQ0goA/exec";
 const SEND_ERROR = "Could not send your message. Please try again.";
 
 const WHATSAPP_URL = "https://wa.me/919664366547";

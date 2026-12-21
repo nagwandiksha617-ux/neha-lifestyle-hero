@@ -7,3 +7,6 @@ export const enquiryMessage = (productName: string) =>
 // WhatsApp click-to-chat link with the product enquiry pre-filled.
 export const enquiryUrl = (productName: string, number: string = WHATSAPP_NUMBER) =>
   `https://wa.me/${number}?text=${encodeURIComponent(enquiryMessage(productName))}`;
+
+// WhatsApp click-to-chat link to the business number with any pre-filled text.
+export const whatsappUrl = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;

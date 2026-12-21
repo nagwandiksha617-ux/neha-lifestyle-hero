@@ -11,6 +11,10 @@ import { productPrice } from "@/lib/product-price";
 import { useState } from "react";
 import { ProductColourOptions } from "@/components/ProductColourOptions";
 import { productVariantPhotos } from "@/lib/product-variants";
+import { ShoppingBag } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useAddToCart } from "@/hooks/use-add-to-cart";
+import { needsColourChoice } from "@/lib/cart";
 
 export const Route = createFileRoute("/product/$id")({
   loader: ({ params }) => {
@@ -49,6 +53,12 @@ function ProductPage() {
 
 function ProductDetails({ product: p }: { product: (typeof products)[number] }) {
   const [variantId, setVariantId] = useState<string | null>(null);
+  const [colourMissing, setColourMissing] = useState(false);
+  const addToCart = useAddToCart();
+  const add = () => {
+    if (needsColourChoice(p) && !variantId) { setColourMissing(true); return; }
+    addToCart(p.id, variantId ?? undefined);
+  };
   const title = p.colour ? `${p.name} — ${p.colour}` : p.name;
   return (
     <main className="bg-background">
@@ -63,7 +73,11 @@ function ProductDetails({ product: p }: { product: (typeof products)[number] }) 
           {p.colour && <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-foreground/70">{p.colour}</p>}
           <p className="mt-4 text-lg font-semibold text-wine">{productPrice(p)}</p>
           {p.description && <p className="mt-5 text-sm leading-relaxed text-foreground/75">{p.description}</p>}
-          {p.colourVariants && <ProductColourOptions variants={p.colourVariants} selectedId={variantId} onSelect={setVariantId} />}
+          {p.colourVariants && <ProductColourOptions variants={p.colourVariants} selectedId={variantId} onSelect={(id) => { setVariantId(id); setColourMissing(false); }} />}
+          {colourMissing && <p role="alert" className="mt-3 text-sm text-destructive">Please choose a colour before adding to cart.</p>}
+          <Button type="button" onClick={add} className="mt-6 min-h-12 w-full rounded-sm bg-wine text-xs font-semibold uppercase tracking-[0.2em] text-wine-foreground hover:bg-rose">
+            <ShoppingBag className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Add to Cart
+          </Button>
           <EnquiryButton productName={p.name} />
         </div>
       </div>

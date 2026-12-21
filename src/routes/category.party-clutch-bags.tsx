@@ -3,7 +3,7 @@ import { categorySeoFor } from "@/lib/category-seo";
 import { useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
-import { InformationDialog } from "@/components/SiteChrome";
+import { useAddToCart } from "@/hooks/use-add-to-cart";
 import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { partyClutchCategorySections, partyClutchHeroImage, partyClutchHeroAlt } from "@/lib/party-clutch-category-page";
 
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/category/party-clutch-bags")({
 });
 
 function PartyClutchBagsPage() {
-  const [topic, setTopic] = useState<string | null>(null);
+  const addToCart = useAddToCart();
   const sections = partyClutchCategorySections();
 
   // Delegate photo clicks on this page only; the original template stays untouched.
@@ -39,9 +39,8 @@ function PartyClutchBagsPage() {
         heroAlt={partyClutchHeroAlt ?? ""}
         sections={sections}
         hideEmpty={false}
-        onAddToCart={() => setTopic("Cart")}
+        onAddToCart={(product) => addToCart(product.id)}
       />
-      <InformationDialog topic={topic} close={() => setTopic(null)} />
     </div>
   );
 }

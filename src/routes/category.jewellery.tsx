@@ -3,7 +3,7 @@ import { categorySeoFor } from "@/lib/category-seo";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
-import { InformationDialog } from "@/components/SiteChrome";
+import { useAddToCart } from "@/hooks/use-add-to-cart";
 import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { jewelleryCategorySections, jewelleryHeroImage, jewelleryHeroAlt } from "@/lib/jewellery-category-page";
 import earringsPhoto from "@/assets/jewellery-categories/earrings-peacock-jhumke.jpg.asset.json";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/category/jewellery")({
 });
 
 function JewelleryPage() {
-  const [topic, setTopic] = useState<string | null>(null);
+  const addToCart = useAddToCart();
   const pageRef = useRef<HTMLDivElement>(null);
   const sections = jewelleryCategorySections();
 
@@ -77,9 +77,8 @@ function JewelleryPage() {
         heroAlt={jewelleryHeroAlt ?? ""}
         sections={sections}
         hideEmpty={false}
-        onAddToCart={() => setTopic("Cart")}
+        onAddToCart={(product) => addToCart(product.id)}
       />
-      <InformationDialog topic={topic} close={() => setTopic(null)} />
     </div>
   );
 }

@@ -6,6 +6,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { categories } from "@/lib/categories";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { cartCount } from "@/lib/cart";
+import { useCart } from "@/lib/cart-store";
 
 // Header action icons use the Luxury Premium Bold Outline set: Search, Heart, User, ShoppingBag.
 // The previously uploaded pink icon artwork is no longer rendered in the header.
@@ -33,7 +35,6 @@ export function InformationDialog({ topic, close }: { topic: string | null; clos
     Instagram: "The official Instagram link has not been provided yet.",
     Facebook: "The official Facebook link has not been provided yet.",
     Account: "Account sign-in is not connected yet.",
-    Cart: "Checkout and shopping cart are not connected yet.",
   };
   return (
     <Dialog open={topic !== null} onOpenChange={(open) => { if (!open) close(); }}>
@@ -50,6 +51,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<string | null>(null);
+  const count = cartCount(useCart());
   const results = categories.filter((category) => `${category.name} ${category.description}`.toLowerCase().includes(query.toLowerCase().trim()));
 
   function navItems(mobile = false) {
@@ -90,7 +92,7 @@ export function SiteHeader() {
             <Button variant="ghost" size="icon" className={actionClass} aria-label="Search" title="Search" onClick={() => setSearchOpen(true)}><Search size={22} strokeWidth={2.4} aria-hidden="true" className={actionIcon} /></Button>
             <Button variant="ghost" size="icon" asChild className={actionClass}><a href="/#new-arrivals" aria-label="Wishlist" title="Wishlist"><Heart size={22} strokeWidth={2.4} aria-hidden="true" className={actionIcon} /></a></Button>
             <Button variant="ghost" size="icon" className={actionClass} aria-label="Account" title="Account" onClick={() => setTopic("Account")}><User size={22} strokeWidth={2.4} aria-hidden="true" className={actionIcon} /></Button>
-            <Button variant="ghost" size="icon" className={actionClass} aria-label="Cart" title="Cart" onClick={() => setTopic("Cart")}><ShoppingBag size={22} strokeWidth={2.4} aria-hidden="true" className={actionIcon} /></Button>
+            <Button variant="ghost" size="icon" asChild className={`${actionClass} relative`}><Link to="/cart" aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"} title="Cart"><ShoppingBag size={22} strokeWidth={2.4} aria-hidden="true" className={actionIcon} />{count > 0 && <span aria-hidden="true" data-testid="cart-count" className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-wine px-1 text-[10px] font-semibold leading-none text-wine-foreground">{count}</span>}</Link></Button>
           </div>
         </div>
       </header>

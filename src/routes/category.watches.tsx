@@ -3,7 +3,7 @@ import { categorySeoFor } from "@/lib/category-seo";
 import { useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
-import { InformationDialog } from "@/components/SiteChrome";
+import { useAddToCart } from "@/hooks/use-add-to-cart";
 import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { watchCategorySections, watchHeroImage, watchHeroAlt } from "@/lib/watches-category-page";
 
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/category/watches")({
 });
 
 function WatchesPage() {
-  const [topic, setTopic] = useState<string | null>(null);
+  const addToCart = useAddToCart();
   const sections = watchCategorySections();
   const count = sections[0]?.products.length ?? 0;
 
@@ -41,7 +41,7 @@ function WatchesPage() {
         showSubIcons={false}
         showFilters={false}
         hideEmpty={false}
-        onAddToCart={() => setTopic("Cart")}
+        onAddToCart={(product) => addToCart(product.id)}
         extraCard={
           count < 4 ? (
             <div className="flex aspect-[3/4] items-center justify-center border-2 border-dashed border-[#B8935A]/50 p-6 text-center text-sm uppercase tracking-[.16em] text-[#6B5B5E]">
@@ -52,7 +52,6 @@ function WatchesPage() {
       >
         {/* DetailBlocks and GiftBand wait for the owner's real care/warranty text and WhatsApp number. */}
       </CategoryPage>
-      <InformationDialog topic={topic} close={() => setTopic(null)} />
     </div>
   );
 }
