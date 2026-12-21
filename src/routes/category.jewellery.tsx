@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
 import { InformationDialog } from "@/components/SiteChrome";
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { jewelleryCategorySections, jewelleryHeroImage, jewelleryHeroAlt } from "@/lib/jewellery-category-page";
 import earringsPhoto from "@/assets/jewellery-categories/earrings-peacock-jhumke.jpg.asset.json";
 import ethnicPhoto from "@/assets/jewellery-categories/ethnic-silver-red-earrings.jpg.asset.json";
@@ -65,6 +66,7 @@ function JewelleryPage() {
   return (
     <div ref={pageRef} onClick={openProductPhoto}>
       <CategoryPage
+        whatsappNumber={WHATSAPP_NUMBER}
         breadcrumb={["Home", "Shop", "Jewellery"]}
         label="NEHA LIFESTYLE · JEWELLERY"
         headingStart="Jewellery"

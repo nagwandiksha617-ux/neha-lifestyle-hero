@@ -22,7 +22,7 @@
 - Use the shared CatalogueImage for category and main product photos with fixed-ratio wrappers, skeleton loading and a branded unavailable-photo fallback, so failed images never leave empty cards or substitute merchandise.
 - Use CollectionBreadcrumb on collection pages and the homepage collection heading, because a shared presentation keeps navigation consistent.
 - Keep single-photo card selections separate from catalogue galleries, because removing collage presentation must not delete or reorder original photos.
-- Keep enquiry controls disabled until the owner confirms a WhatsApp destination, so no invented contact or ordering flow is exposed.
+- Build every product enquiry link through enquiryUrl() in src/lib/whatsapp.ts, because the business number and message wording must stay in one place.
 - Bags, party-clutch-bags and watches render shared CategoryCollection; Jewellery alone uses the unchanged CategoryPage template with a catalogue adapter, so its requested integration cannot affect other collections.
 - Adapt Jewellery section IDs to existing catalogue slugs without reassigning merchandise, and retain all model-first photo URLs alongside the template's image/image2 fields, because the unchanged template does not consume an images array.
 - Apply uploaded Jewellery sub-category artwork only within its route wrapper, independently of catalogue photos, because the CategoryPage template must stay unchanged.

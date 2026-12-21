@@ -38,7 +38,7 @@ export function NewArrivals() {
                   </Button>
                 </div>
                 <Link to="/category/$slug" params={{ slug: product.categorySlug ?? "bags" }} className="mt-4 flex-1 font-display text-xl leading-snug text-foreground hover:text-rose sm:text-2xl">{product.name}</Link>
-                <EnquiryButton />
+                <EnquiryButton productName={product.name} />
               </li>
             );
           })}

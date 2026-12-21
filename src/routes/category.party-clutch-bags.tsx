@@ -4,6 +4,7 @@ import { useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
 import { InformationDialog } from "@/components/SiteChrome";
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { partyClutchCategorySections, partyClutchHeroImage, partyClutchHeroAlt } from "@/lib/party-clutch-category-page";
 
 const description = "Potlis, clutches and waist clutches for weddings, sangeets and festive evenings.";
@@ -27,6 +28,7 @@ function PartyClutchBagsPage() {
   return (
     <div onClick={openProductPhoto}>
       <CategoryPage
+        whatsappNumber={WHATSAPP_NUMBER}
         breadcrumb={["Home", "Shop", "Party & Clutch Bags"]}
         label="NEHA LIFESTYLE · PARTY & CLUTCH BAGS"
         headingStart="Made for"

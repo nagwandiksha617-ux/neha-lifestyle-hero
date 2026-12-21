@@ -64,7 +64,7 @@ function ProductDetails({ product: p }: { product: (typeof products)[number] }) 
           <p className="mt-4 text-lg font-semibold text-wine">{productPrice(p)}</p>
           {p.description && <p className="mt-5 text-sm leading-relaxed text-foreground/75">{p.description}</p>}
           {p.colourVariants && <ProductColourOptions variants={p.colourVariants} selectedId={variantId} onSelect={setVariantId} />}
-          <EnquiryButton />
+          <EnquiryButton productName={p.name} />
         </div>
       </div>
     </main>

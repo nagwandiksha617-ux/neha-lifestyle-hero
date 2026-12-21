@@ -4,6 +4,7 @@ import { useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CategoryPage from "@/components/CategoryPage";
 import { InformationDialog } from "@/components/SiteChrome";
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { watchCategorySections, watchHeroImage, watchHeroAlt } from "@/lib/watches-category-page";
 
 const description = "Bracelet watches with traditional kundan and stone work.";
@@ -27,6 +28,7 @@ function WatchesPage() {
   return (
     <div onClick={openProductPhoto}>
       <CategoryPage
+        whatsappNumber={WHATSAPP_NUMBER}
         breadcrumb={["Home", "Shop", "Watches"]}
         label="NEHA LIFESTYLE · WATCHES"
         headingStart="Time,"

@@ -6,6 +6,7 @@ import { CatalogueImage } from "@/components/CatalogueImage";
 import type { Product } from "@/lib/products";
 import { cardPhotos } from "@/lib/category-collections";
 import { productPrice } from "@/lib/product-price";
+import { enquiryUrl } from "@/lib/whatsapp";
 
 export function BagProductCard({ product: p, label, onCart }: { product: Product; label: string; onCart: () => void }) {
   const [saved, setSaved] = useState(false);
@@ -32,8 +33,10 @@ export function BagProductCard({ product: p, label, onCart }: { product: Product
           <Button type="button" onClick={onCart} className="min-h-11 flex-1 rounded-sm bg-wine px-3 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-wine-foreground hover:bg-rose">
             <ShoppingBag className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Add to Cart
           </Button>
-          <Button type="button" variant="outline" size="icon" disabled title="WhatsApp contact awaiting confirmation" aria-label={`Enquire about ${name} on WhatsApp`} className="h-11 w-11 shrink-0 rounded-sm border-rose/30 text-wine disabled:opacity-80">
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <Button asChild variant="outline" size="icon" className="h-11 w-11 shrink-0 rounded-sm border-rose/30 text-wine">
+            <a href={enquiryUrl(p.name)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${name} on WhatsApp`}>
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            </a>
           </Button>
         </div>
       </div>

@@ -3,6 +3,7 @@
 // Fonts: Cormorant Garamond (headings) and Montserrat (body) must already be loaded on the site.
 // If your navbar is sticky, change `top-0` on the filter bar to your navbar height (e.g. top-[96px]).
 import { useMemo, useState, type ReactNode } from "react";
+import { enquiryUrl } from "@/lib/whatsapp";
 
 export type CatProduct = {
   id: string;
@@ -62,7 +63,7 @@ function ProductCard({
   p, category, onAdd, waNumber,
 }: { p: CatProduct; category: string; onAdd?: ((p: CatProduct) => void) | undefined; waNumber?: string | undefined }) {
   const wa = waNumber
-    ? `https://wa.me/${waNumber}?text=${encodeURIComponent(`Hi, I want to enquire about: ${p.name}`)}`
+    ? enquiryUrl(p.name, waNumber)
     : undefined;
   return (
     <article className="group border border-[#F0DED3] bg-white p-3 pb-4">
@@ -86,7 +87,7 @@ function ProductCard({
         <button onClick={() => onAdd?.(p)} className="h-11 flex-1 bg-[#6B2737] text-xs font-semibold tracking-[.14em] text-[#FDF3EC] hover:bg-[#561F2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B2737]">
           Add to Cart
         </button>
-        <a href={wa} target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp" className="flex h-11 w-11 items-center justify-center border border-[#D9B8A8] bg-white">
+        <a href={wa} target="_blank" rel="noreferrer" aria-label={`Enquire about ${p.name} on WhatsApp`} className="flex h-11 w-11 items-center justify-center border border-[#D9B8A8] bg-white">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B2737" strokeWidth="1.8" aria-hidden="true">
             <path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-5A8 8 0 1 1 21 12z" />
           </svg>
